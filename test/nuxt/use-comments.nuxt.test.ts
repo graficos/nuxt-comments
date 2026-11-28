@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { effectScope, nextTick, ref } from 'vue'
 import type { EffectScope, Ref } from 'vue'
 import { flushPromises } from '@vue/test-utils'
-import { clearNuxtData } from '#imports'
+import { clearNuxtData, useNuxtApp, useRuntimeConfig } from '#imports'
 import { useComments } from '../../src/runtime/app/composables/useComments'
 
 const fetchMock = vi.hoisted(() => vi.fn())
@@ -230,5 +230,62 @@ describe('useComments async state', () => {
 
     expect(state.error.value).toBeInstanceOf(Error)
     expect(state.loading.value).toBe(false)
+  })
+
+  it('fetches the first page client-side when hydrating a prerendered page', async () => {
+    // A prerendered page ships no payload data for the comments key (the
+    // build skips the server fetch), but the client bundle evaluates
+    // `server: true` because `import.meta.prerender` is false there. Nuxt then
+    // expects the data in the payload: any defined `data` — including a
+    // defined `default` — marks hydration as complete and skips the fetch,
+    // so comments would stay invisible until a mutation called `refresh()`.
+    const nuxtApp = useNuxtApp()
+    nuxtApp.isHydrating = true
+    nuxtApp.payload.serverRendered = true
+    listResponses.push(page([{ id: 'c1' }]))
+    try {
+      const { state } = mount(ref('prerendered'))
+
+      await flushPromises()
+
+      const listCalls = fetchMock.mock.calls.filter(call => urlOf(call).includes('/api/_comments/prerendered'))
+      expect(listCalls).toHaveLength(1)
+      expect(state.comments.value.map(c => c.id)).toEqual(['c1'])
+      expect(state.loading.value).toBe(false)
+    }
+    finally {
+      nuxtApp.isHydrating = false
+      nuxtApp.payload.serverRendered = false
+    }
+  })
+
+  it('hydrates from payload data without refetching on SSR pages', async () => {
+    // The counterpart of the prerender case: on an SSR page the payload
+    // carries the fetched page, and hydration must reuse it — the fix must
+    // not "simplify" into an unconditional refetch.
+    const nuxtApp = useNuxtApp()
+    nuxtApp.isHydrating = true
+    nuxtApp.payload.serverRendered = true
+    const { public: { comments } } = useRuntimeConfig()
+    const pageSize = (comments as { pagination?: { pageSize?: number } })?.pagination?.pageSize ?? 20
+    nuxtApp.payload.data[`nuxt-comments:ssr:${pageSize}`] = page([{ id: 'c1' }])
+    listResponses.push(page([{ id: 'STALE' }]))
+    try {
+      const { state } = mount(ref('ssr'))
+
+      await flushPromises()
+
+      const listCalls = fetchMock.mock.calls.filter(call => urlOf(call).includes('/api/_comments/ssr'))
+      expect(listCalls).toHaveLength(0)
+      expect(state.comments.value.map(c => c.id)).toEqual(['c1'])
+      expect(state.loading.value).toBe(false)
+    }
+    finally {
+      // Not `delete` (no-dynamic-delete): clearing the key is enough, and
+      // `clearNuxtData()` in the suite's afterEach scrubs the rest.
+      nuxtApp.payload.data[`nuxt-comments:ssr:${pageSize}`] = undefined
+      nuxtApp.isHydrating = false
+      nuxtApp.payload.serverRendered = false
+    }
   })
 })

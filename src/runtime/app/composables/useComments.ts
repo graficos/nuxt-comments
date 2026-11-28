@@ -126,13 +126,22 @@ export function useComments(resource: string | Ref<string>, options?: UseComment
   // Prerender runs at build time without a request runtime or database binding,
   // so skip the server fetch there and let the client load the first page after
   // hydration (the component shows its loading state in the prerendered HTML).
+  //
+  // `default` must stay `undefined`: `import.meta.prerender` is true only in the
+  // build bundle, so the client always evaluates `server: true` and treats any
+  // defined data (including the default) as "already fetched server-side".
+  // A defined default would mark hydration as successful and the client would
+  // never fetch the first page — prerendered pages would show no comments at
+  // all until a mutation triggered `refresh()`. With `undefined`, Nuxt sees the
+  // missing payload data and fetches on mount. SSR'd (non-prerendered) pages
+  // are unaffected: they hydrate from the payload as before.
   const initial = useAsyncData(
     () => `nuxt-comments:${resourceRef.value}:${defaultLimit}`,
     () => fetchPage(resourceRef.value),
     {
       watch: [resourceRef],
       server: !import.meta.prerender,
-      default: (): CommentPage => ({ items: [], nextCursor: null, hasMore: false }),
+      default: () => undefined,
     },
   )
 
