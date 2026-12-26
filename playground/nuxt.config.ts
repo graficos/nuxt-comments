@@ -9,6 +9,15 @@ export default defineNuxtConfig({
     'nitro-cloudflare-dev',
   ],
 
+  // Nitro 3 renamed the Cloudflare preset to `cloudflare-module`. Set it for
+  // production builds only: on Nuxt 4.7 the Nitro 3 workerd dev runner fails on
+  // `node:worker_threads`, so dev runs on Node with `nitro-cloudflare-dev`.
+  $production: {
+    nitro: {
+      preset: 'cloudflare-module',
+    },
+  },
+
   devtools: { enabled: true },
 
   runtimeConfig: {
@@ -18,10 +27,6 @@ export default defineNuxtConfig({
   },
 
   compatibilityDate: '2025-01-01',
-
-  nitro: {
-    preset: 'cloudflare',
-  },
 
   comments: {
     database: {

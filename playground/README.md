@@ -30,7 +30,7 @@ pnpm dev                     # http://localhost:3000
 
 ## D1 in development
 
-The playground uses [`nitro-cloudflare-dev`](https://github.com/pi0/nitro-cloudflare-dev) (declared in `playground/nuxt.config.ts`) to expose Wrangler-defined bindings to `nuxt dev`. The binding is defined in `playground/wrangler.jsonc`:
+The playground uses [`nitro-cloudflare-dev`](https://github.com/pi0/nitro-cloudflare-dev) (declared in `playground/nuxt.config.ts`) to expose Wrangler-defined bindings to `nuxt dev`. The playground sets the Nitro 3 `cloudflare-module` preset under `$production`; dev runs on Node with `nitro-cloudflare-dev`. The binding is defined in `playground/wrangler.jsonc`:
 
 ```jsonc
 {

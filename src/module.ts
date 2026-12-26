@@ -28,11 +28,13 @@ export function buildD1DatabaseCode(binding: string): string {
   const name = JSON.stringify(binding)
   return `export function createDatabase(event) {
   const bindingName = ${name}
-  const env = event && event.context && event.context.cloudflare && event.context.cloudflare.env
+  const env = event?.context?.cloudflare?.env
+    ?? event?.req?.runtime?.cloudflare?.env
+    ?? (typeof globalThis !== 'undefined' ? globalThis.__env__ : undefined)
   const db = env && env[bindingName]
   if (!db) {
     if (import.meta.prerender) return undefined
-    throw new Error(\`[nuxt-comments] Better Auth D1 binding "\${bindingName}" not found on event.context.cloudflare.env. Set comments.auth.database.binding to a configured D1 binding and ensure the cloudflare nitro preset is active.\`)
+    throw new Error(\`[nuxt-comments] Better Auth D1 binding "\${bindingName}" not found on the Cloudflare runtime env. Set comments.auth.database.binding to a configured D1 binding and make sure that the Cloudflare Nitro preset is active.\`)
   }
   return db
 }

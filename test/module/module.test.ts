@@ -42,7 +42,9 @@ describe('nuxt-comments module (static)', () => {
   it('generates a D1 database factory that names the binding', () => {
     const code = buildD1DatabaseCode('AUTH_DB')
     expect(code).toContain('"AUTH_DB"')
-    expect(code).toContain('not found on event.context.cloudflare.env')
+    expect(code).toContain('not found on the Cloudflare runtime env')
+    expect(code).toContain('event?.context?.cloudflare?.env')
+    expect(code).toContain('event?.req?.runtime?.cloudflare?.env')
     expect(code).toContain('export const db = undefined')
     expect(code).toContain('export function isRequestScopedDatabase() { return false }')
     // prerender runs without a Cloudflare runtime: fall back instead of throwing

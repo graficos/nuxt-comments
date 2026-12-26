@@ -52,7 +52,7 @@ export default defineNuxtConfig({
 });
 ```
 
-At runtime the module reads the binding from `event.context.cloudflare.env[comments.database.binding]`. If it is missing, the API returns a 500 with a clear server-side error message.
+At runtime the module reads the binding from the Cloudflare runtime env (`event.context.cloudflare.env` on Nitro 2 and NuxtHub, or `event.req.runtime.cloudflare.env` on Nitro 3). If it is missing, the API returns a 500 with a clear server-side error message.
 
 > You may also override the binding name at runtime with `NUXT_COMMENTS_DATABASE_BINDING`.
 
@@ -151,9 +151,42 @@ npx wrangler dev
 
 This runs the built Worker with the real Wrangler binding resolution.
 
+## Nitro 3 and Nuxt 4.7 compatibility
+
+Nitro 3 renamed the Cloudflare preset from `cloudflare` to `cloudflare-module`. The module reads D1 bindings from both the Nitro 2 shape (`event.context.cloudflare.env`) and the Nitro 3 shape (`event.req.runtime.cloudflare.env`). You do not need a plugin to copy the binding.
+
+On Nuxt 4.7, the `cloudflare-module` preset starts Nitro's workerd dev runner, which fails with `No such module "node:worker_threads"`. Set the preset only for production builds and let dev run on Node with `nitro-cloudflare-dev`:
+
+```ts
+export default defineNuxtConfig({
+  modules: ['nitro-cloudflare-dev', '@graficos/nuxt-comments'],
+  $production: {
+    nitro: {
+      preset: 'cloudflare-module',
+    },
+  },
+})
+```
+
+If the Nuxt app is in a subdirectory (for example `comments/`) and you run commands from the repository root, point `nitro-cloudflare-dev` at that app's Wrangler file and local state with absolute paths:
+
+```ts
+import { fileURLToPath } from 'node:url'
+
+export default defineNuxtConfig({
+  modules: ['nitro-cloudflare-dev', '@graficos/nuxt-comments'],
+  nitro: {
+    cloudflareDev: {
+      configPath: fileURLToPath(new URL('./wrangler.json', import.meta.url)),
+      persistDir: fileURLToPath(new URL('./.wrangler/state/v3', import.meta.url)),
+    },
+  },
+})
+```
+
 ## 5. Deployment
 
-Deploy however you deploy Nuxt on Cloudflare (Workers via the auto-detected `cloudflare` preset, Cloudflare Pages, or `wrangler deploy`). Two things must be true in production:
+Deploy however you deploy Nuxt on Cloudflare (Workers with the Nitro 3 `cloudflare-module` preset, Nitro 2 with `cloudflare`, Cloudflare Pages, or `wrangler deploy`). Two things must be true in production:
 
 1. The D1 binding is present on the deployed Worker (Wrangler file or dashboard binding).
 2. The migrations have been applied to the **remote** database:
@@ -172,6 +205,6 @@ Preview and production are separate databases. `--local` never touches remote; `
 
 ## Local development notes
 
-- `nuxt dev` without a binding will return HTTP 500 for comment reads because there is no `event.context.cloudflare` context. Add `nitro-cloudflare-dev` or run via `wrangler dev`.
+- `nuxt dev` without a binding will return HTTP 500 for comment reads because there is no Cloudflare runtime context. Add `nitro-cloudflare-dev` or run via `wrangler dev`.
 - Public reads require no authentication, so you can develop the read UI without OAuth credentials.
 - For authenticated mutations in development you need a working Better Auth session. Email/password requires persistent storage and is **unavailable in database-less mode**; configure a Better Auth database or an OAuth provider. See [authentication.md#persistence](./authentication.md#persistence-better-auth-needs-a-database).
