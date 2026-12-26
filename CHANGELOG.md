@@ -1,5 +1,24 @@
 # @graficos/nuxt-comments
 
+## 0.6.0
+
+### Minor Changes
+
+- 10ae313: Require `@nuxtjs/better-auth` >= 0.3.19 and export `isRequestScopedDatabase` from the D1 database provider.
+  
+  `@nuxtjs/better-auth` 0.3.19 imports `isRequestScopedDatabase` from the generated `#auth/database` module. The D1 provider now exports this function and returns `false` because a D1 binding is shared across requests. The `@nuxtjs/better-auth` peer dependency, dev dependency and `moduleDependencies` entry now require `>=0.3.19 <1.0.0`. The `better-auth` peer dependency requires `>=1.7.3 <2`.
+  
+  This is a breaking change for consumers that use `@nuxtjs/better-auth` 0.3.0 to 0.3.18. Upgrade `@nuxtjs/better-auth` and `better-auth` before you upgrade this package.
+- 36dd530: Add the `apiBase` option to configure the base URL used by `useComments` for comments API requests.
+  
+  `comments.apiBase` (or `NUXT_PUBLIC_COMMENTS_API_BASE`) defaults to `/api/_comments`. Set an absolute URL to call a comments API on another origin. Requests send credentials, so a cross-origin API host must allow the site origin with CORS headers that permit credentials. The module's server handlers stay under `/api/_comments`.
+
+### Patch Changes
+
+- 00c4d7b: Support Nuxt 4.7 and Nitro 3 Cloudflare bindings.
+  
+  Read D1 bindings from `event.context.cloudflare.env` on Nitro 2 and NuxtHub, or from `event.req.runtime.cloudflare.env` on Nitro 3. The Better Auth D1 provider uses the same lookup. The docs now cover the `cloudflare-module` preset, production-only preset configuration for Nuxt 4.7 dev, and `nitro-cloudflare-dev` paths for subdirectory apps.
+
 ## 0.5.2
 
 ### Patch Changes
