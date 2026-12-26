@@ -63,10 +63,16 @@ Vue/Nuxt UI  ──►  Comments API (/api/_comments/...)  ──►  CommentsSe
 pnpm add @graficos/nuxt-comments
 ```
 
-`@nuxtjs/better-auth` is declared as both a peer dependency and a Nuxt `moduleDependencies` entry. npm/pnpm/yarn auto-install peer dependencies; if your package manager does not, install it explicitly:
+`@graficos/nuxt-comments` declares `@nuxtjs/better-auth` and `better-auth` as peer dependencies, and declares `@nuxtjs/better-auth` in Nuxt `moduleDependencies`. npm/pnpm/yarn normally auto-install peer dependencies. If your setup disables peer auto-installation, for example pnpm with `auto-install-peers=false`, install both packages explicitly:
 
 ```bash
-pnpm add @nuxtjs/better-auth
+pnpm add @nuxtjs/better-auth better-auth
+```
+
+For local development with `nitro-cloudflare-dev`, install it as a dev dependency:
+
+```bash
+pnpm add -D nitro-cloudflare-dev
 ```
 
 ## Minimal setup

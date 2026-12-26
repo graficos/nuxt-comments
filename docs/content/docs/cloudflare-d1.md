@@ -148,7 +148,11 @@ You have two options.
 
 ### Option A — `nuxt dev` with `nitro-cloudflare-dev`
 
-Add [`nitro-cloudflare-dev`](https://github.com/pi0/nitro-cloudflare-dev) to your app so Nuxt's dev server gets the Wrangler-defined D1 binding:
+Install [`nitro-cloudflare-dev`](https://github.com/pi0/nitro-cloudflare-dev) as a dev dependency and add it to your modules so Nuxt's dev server gets the Wrangler-defined D1 binding:
+
+```bash
+pnpm add -D nitro-cloudflare-dev
+```
 
 ```ts
 export default defineNuxtConfig({

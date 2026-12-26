@@ -7,10 +7,16 @@ description: Better Auth integration, providers and consumer-owned login UI.
 
 ## How the dependency works
 
-The module requires `@nuxtjs/better-auth` `>=0.3.19 <1.0.0` and `better-auth` `>=1.7.3 <2`. It declares `@nuxtjs/better-auth` in two places:
+The module requires `@nuxtjs/better-auth` `>=0.3.19 <1.0.0` and `better-auth` `>=1.7.3 <2`. It declares both packages in `peerDependencies` and declares `@nuxtjs/better-auth` in Nuxt `moduleDependencies`:
 
-1. **`peerDependencies`** — npm/pnpm/yarn auto-install peers, so the package resolves.
+1. **`peerDependencies`** — npm/pnpm/yarn normally install peer dependencies automatically.
 2. **Nuxt `moduleDependencies`** — Nuxt adds and initializes the Better Auth module automatically. You do **not** have to list `@nuxtjs/better-auth` in `modules` (doing so is harmless).
+
+If your package manager disables peer auto-installation, for example pnpm with `auto-install-peers=false`, install both packages explicitly:
+
+```bash
+pnpm add @nuxtjs/better-auth better-auth
+```
 
 ```ts
 export default defineNuxtConfig({
