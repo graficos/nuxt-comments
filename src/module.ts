@@ -19,6 +19,10 @@ export type { ModuleOptions } from './types'
  * Return `undefined` there and let Better Auth fall back to its in-memory
  * adapter (prerendered HTML is the unauthenticated shell only); at runtime a
  * missing binding is still a hard error.
+ *
+ * `@nuxtjs/better-auth` >= 0.3.19 imports `isRequestScopedDatabase` from
+ * `#auth/database` to decide whether to cache the Better Auth instance per
+ * request. A D1 binding is shared across requests, so the answer is `false`.
  */
 export function buildD1DatabaseCode(binding: string): string {
   const name = JSON.stringify(binding)
@@ -32,6 +36,7 @@ export function buildD1DatabaseCode(binding: string): string {
   }
   return db
 }
+export function isRequestScopedDatabase() { return false }
 export const db = undefined
 `
 }
@@ -78,7 +83,7 @@ export default defineNuxtModule<ModuleOptions>({
   defaults,
   moduleDependencies: {
     '@nuxtjs/better-auth': {
-      version: '>=0.3.0 <1.0.0',
+      version: '>=0.3.19 <1.0.0',
     },
   },
   setup(options, nuxt) {

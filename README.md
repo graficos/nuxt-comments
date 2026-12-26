@@ -52,7 +52,7 @@ Vue/Nuxt UI  ──►  Comments API (/api/_comments/...)  ──►  CommentsSe
 ## Requirements
 
 - Nuxt `>= 4.0.0`
-- [`@nuxtjs/better-auth`](https://better-auth.nuxt.dev) (installed automatically as a peer + module dependency in npm/pnpm; see [docs/authentication.md](https://nuxt-comments.graficos.net/docs/authentication))
+- [`@nuxtjs/better-auth`](https://better-auth.nuxt.dev) `>=0.3.19 <1.0.0` and `better-auth` `>=1.7.3 <2` (see [docs/authentication.md](https://nuxt-comments.graficos.net/docs/authentication))
 - A Cloudflare D1 database and a Wrangler binding **for comments** (see [docs/cloudflare-d1.md](https://nuxt-comments.graficos.net/docs/cloudflare-d1))
 - A **Better Auth database** for durable identities — or accept the [no-persistence fallback](https://nuxt-comments.graficos.net/docs/authentication#no-persistence-the-default-without-nuxthub) (OAuth-only, no email/password, no server-side session revocation). Cloudflare D1 can host both the auth tables and the comments.
 - `wrangler` available to run migrations

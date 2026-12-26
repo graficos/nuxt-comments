@@ -36,7 +36,7 @@ describe('nuxt-comments module (static)', () => {
   it('declares @nuxtjs/better-auth as a module dependency', async () => {
     const deps = await Module.getModuleDependencies!(nuxt) as Record<string, { version?: string }> | undefined
     expect(deps?.['@nuxtjs/better-auth']).toBeDefined()
-    expect(deps?.['@nuxtjs/better-auth']?.version).toBe('>=0.3.0 <1.0.0')
+    expect(deps?.['@nuxtjs/better-auth']?.version).toBe('>=0.3.19 <1.0.0')
   })
 
   it('generates a D1 database factory that names the binding', () => {
@@ -44,6 +44,7 @@ describe('nuxt-comments module (static)', () => {
     expect(code).toContain('"AUTH_DB"')
     expect(code).toContain('not found on event.context.cloudflare.env')
     expect(code).toContain('export const db = undefined')
+    expect(code).toContain('export function isRequestScopedDatabase() { return false }')
     // prerender runs without a Cloudflare runtime: fall back instead of throwing
     expect(code).toContain('if (import.meta.prerender) return undefined')
   })

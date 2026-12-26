@@ -93,11 +93,11 @@
     "@nuxt/module-builder": "^1.0.3",
     "@nuxt/schema": "^4.5.2",
     "@nuxt/test-utils": "^4.2.0",
-    "@nuxtjs/better-auth": ">=0.3.0 <1.0.0",
+    "@nuxtjs/better-auth": ">=0.3.19 <1.0.0",
     "@types/node": "^22.0.0",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/test-utils": "^2.4.0",
-    "better-auth": ">=1.7.1 <2",
+    "better-auth": ">=1.7.3 <2",
     "eslint": "^10.9.1",
     "h3": "^1.15.11",
     "happy-dom": "^20.0.11",
@@ -110,10 +110,14 @@
     "wrangler": "^4.129.0"
   },
   "peerDependencies": {
-    "@nuxtjs/better-auth": ">=0.3.0 <1.0.0"
+    "@nuxtjs/better-auth": ">=0.3.19 <1.0.0",
+    "better-auth": ">=1.7.3 <2"
   },
   "peerDependenciesMeta": {
     "@nuxtjs/better-auth": {
+      "optional": false
+    },
+    "better-auth": {
       "optional": false
     }
   },
