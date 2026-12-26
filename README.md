@@ -78,7 +78,7 @@ export default defineNuxtConfig({
   modules: [
     // @nuxtjs/better-auth is auto-installed via moduleDependencies —
     // you do not need to list it here (listing it is harmless).
-    "nuxt-comments",
+    "@graficos/nuxt-comments",
   ],
 
   comments: {
@@ -135,18 +135,20 @@ NUXT_PUBLIC_SITE_URL=http://localhost:3000
 
 > **Auth persistence.** Better Auth stores users, sessions and accounts. Without a database, `@nuxtjs/better-auth` falls back to Better Auth's **in-memory adapter** (email/password unavailable, sessions do not survive the current isolate). Set `comments.auth.database.binding` to persist them in D1. See [docs/authentication.md#turnkey-d1-persistence-opt-in](https://nuxt-comments.graficos.net/docs/authentication#persistence-better-auth-needs-a-database).
 
-Run the package migrations against your local D1. Either copy the shipped SQL into your own `migrations/` folder, or point a Wrangler config's `migrations_dir` at the package:
+Run the package migrations against your local D1. Copy the comments migrations and the Better Auth migrations into separate folders, because Wrangler's `migrations_dir` is not recursive:
 
 ```bash
-# recommended: copy the package migrations into your app's migrations/ dir
-cp -r node_modules/@graficos/nuxt-comments/migrations/* ./migrations/
+# recommended: copy the package migrations into your app
+mkdir -p migrations migrations-auth
+cp node_modules/@graficos/nuxt-comments/migrations/*.sql ./migrations/
+cp node_modules/@graficos/nuxt-comments/migrations/auth/*.sql ./migrations-auth/
 
 # apply locally, then remotely when deploying
 npx wrangler d1 migrations apply my-comments --local
 npx wrangler d1 migrations apply my-comments --remote
 ```
 
-> **Auth tables.** `migrations/auth/` holds Better Auth's tables and is only needed when you set `comments.auth.database.binding`. Wrangler's `migrations_dir` is not recursive, so apply it with a separate Wrangler config pointing at that folder. See [docs/authentication.md](https://nuxt-comments.graficos.net/docs/authentication#turnkey-d1-persistence-opt-in).
+> **Auth tables.** `migrations/auth/` holds Better Auth's tables and is only needed when you set `comments.auth.database.binding`. Apply these files with a second Wrangler config whose `migrations_dir` points at `./migrations-auth`. See [docs/cloudflare-d1.md](https://nuxt-comments.graficos.net/docs/cloudflare-d1) and [docs/authentication.md](https://nuxt-comments.graficos.net/docs/authentication#turnkey-d1-persistence-opt-in).
 
 > **Upgrading.** `migrations/0002_user_id_nullable.sql` makes `comments.user_id` nullable so user erasure can leave no trace. Copy the new file (or re-point `migrations_dir`) and re-run `wrangler d1 migrations apply`; already-applied migrations are skipped.
 

@@ -14,7 +14,7 @@ The module requires `@nuxtjs/better-auth` `>=0.3.19 <1.0.0` and `better-auth` `>
 
 ```ts
 export default defineNuxtConfig({
-  modules: ["nuxt-comments"], // @nuxtjs/better-auth is added via moduleDependencies
+  modules: ["@graficos/nuxt-comments"], // @nuxtjs/better-auth is added via moduleDependencies
   comments: { database: { binding: "DB" } },
 });
 ```
@@ -51,7 +51,7 @@ Point Better Auth at a D1 binding:
 
 ```ts
 export default defineNuxtConfig({
-  modules: ["nuxt-comments"],
+  modules: ["@graficos/nuxt-comments"],
   comments: {
     database: { binding: "DB" },
     auth: { database: { binding: "DB" } }, // enables D1-backed Better Auth
@@ -61,14 +61,17 @@ export default defineNuxtConfig({
 
 That registers a D1 database provider with `@nuxtjs/better-auth` through its `better-auth:database:providers` hook. At request time the module hands Better Auth the raw D1 binding, and Better Auth builds its bundled Kysely D1 adapter. **No extra dependency and no `server/auth.config.ts` change is required** — email/password, OAuth account linking, session revocation and multi-device sessions all work.
 
-Then create the auth tables by applying the shipped migration. Wrangler's `migrations_dir` is not recursive, so point a Wrangler config's `migrations_dir` at `migrations/auth` (or copy that folder into its own migrations directory):
+Then create the auth tables by applying the shipped migration. Wrangler's `migrations_dir` is not recursive, so copy the auth migration into its own folder and apply it with a second Wrangler config whose `migrations_dir` points at that folder:
 
 ```bash
-cp -r node_modules/@graficos/nuxt-comments/migrations/auth ./migrations/
+cp -r node_modules/@graficos/nuxt-comments/migrations/auth ./migrations-auth
 
-# apply with a config whose D1 binding sets migrations_dir: "migrations/auth"
-npx wrangler d1 migrations apply my-comments --local   # --remote for production
+# apply with a config whose D1 binding sets migrations_dir: "./migrations-auth"
+npx wrangler d1 migrations apply my-comments --local --config wrangler.auth.jsonc
+# add --remote for production
 ```
+
+The auth migration has its own filename (`0001_better_auth.sql`), so the comments and auth migration sets can share one D1 database. See [cloudflare-d1.md](./cloudflare-d1.md#3-migrations) for a complete Wrangler example.
 
 The D1 binding may be the same as the comments binding (both sets of tables live together) or a separate one. The migration creates `user`, `session`, `account` and `verification`; **Better Auth plugin tables are not included** — add them with `npx auth@latest generate` if you enable plugins.
 

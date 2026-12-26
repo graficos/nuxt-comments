@@ -58,7 +58,7 @@ At runtime the module reads the binding from the Cloudflare runtime env (`event.
 
 ## 3. Migrations
 
-The package ships SQL migrations in `migrations/` (inside the published package: `node_modules/nuxt-comments/migrations/`):
+The package ships SQL migrations in `migrations/` (inside the published package: `node_modules/@graficos/nuxt-comments/migrations/`):
 
 ```text
 0001_init.sql               # comments tables
@@ -68,14 +68,16 @@ auth/0001_better_auth.sql   # Better Auth tables (only if comments.auth.database
 
 **The package never runs migrations during Nuxt startup.** Applying migrations modifies your database and must be treated as a deployment operation, just like any other D1 migration.
 
-> **Auth tables.** `migrations/auth/` is a separate migration set for the [opt-in D1 Better Auth provider](./authentication.md#turnkey-d1-persistence-opt-in). Wrangler's `migrations_dir` is not recursive, so apply it with its own Wrangler config (or copy `migrations/auth/*` into a dedicated folder) and run `wrangler d1 migrations apply` again. It may target the same database as the comments.
+> **Auth tables.** `migrations/auth/` is a separate migration set for the [opt-in D1 Better Auth provider](./authentication.md#turnkey-d1-persistence-opt-in). Wrangler's `migrations_dir` is not recursive, so keep these files in a separate folder (for example `migrations-auth/`) and apply them with a second Wrangler config whose `migrations_dir` points at that folder. The auth migration may target the same database as the comments.
 
 ### Recommended workflow: copy migrations into your app
 
-Keep the package's numbered files alongside your own migrations:
+Keep the package's numbered files alongside your own migrations. Copy the comments SQL and the auth SQL into separate folders:
 
 ```bash
-cp -r node_modules/nuxt-comments/migrations/* ./migrations/
+mkdir -p migrations migrations-auth
+cp node_modules/@graficos/nuxt-comments/migrations/*.sql ./migrations/
+cp node_modules/@graficos/nuxt-comments/migrations/auth/*.sql ./migrations-auth/
 ```
 
 Then use the normal Wrangler D1 migration workflow:
@@ -91,6 +93,27 @@ npx wrangler d1 migrations apply my-comments --preview
 npx wrangler d1 migrations apply my-comments --remote
 ```
 
+If you configured `comments.auth.database.binding`, apply the auth migration with a second Wrangler config:
+
+```jsonc
+// wrangler.auth.jsonc
+{
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-comments",
+      "database_id": "<database-uuid>",
+      "migrations_dir": "./migrations-auth",
+    },
+  ],
+}
+```
+
+```bash
+npx wrangler d1 migrations apply my-comments --local --config wrangler.auth.jsonc
+npx wrangler d1 migrations apply my-comments --remote --config wrangler.auth.jsonc
+```
+
 Wrangler records applied migrations in the `d1_migrations` table and only runs each file once.
 
 ### Alternative: point `migrations_dir` at the package
@@ -104,7 +127,7 @@ If you prefer not to copy files, set `migrations_dir` on the D1 binding in a Wra
       "binding": "DB",
       "database_name": "my-comments",
       "database_id": "<database-uuid>",
-      "migrations_dir": "node_modules/nuxt-comments/migrations",
+      "migrations_dir": "node_modules/@graficos/nuxt-comments/migrations",
     },
   ],
 }
@@ -129,7 +152,7 @@ Add [`nitro-cloudflare-dev`](https://github.com/pi0/nitro-cloudflare-dev) to you
 
 ```ts
 export default defineNuxtConfig({
-  modules: ["nitro-cloudflare-dev", "nuxt-comments"],
+  modules: ["nitro-cloudflare-dev", "@graficos/nuxt-comments"],
 });
 ```
 
