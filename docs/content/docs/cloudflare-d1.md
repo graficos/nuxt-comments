@@ -15,29 +15,52 @@ Wrangler prints the binding snippet and offers to add it to your Wrangler file. 
 
 ## 2. Bind it in your Wrangler configuration
 
-JSONC (`wrangler.jsonc` / `wrangler.json`):
+A working Cloudflare Worker configuration also needs `main`, `compatibility_flags: ["nodejs_compat"]` and, for a separate comments Worker, a route. The examples below follow the setups used by graficos.net and flipthecoin.app.
+
+JSONC (`wrangler.jsonc` / `wrangler.json`) for a separate comments Worker like graficos.net:
 
 ```jsonc
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "example-comments",
+  "compatibility_date": "2026-08-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./.output/server/index.mjs",
+  "routes": [
+    {
+      "pattern": "example.com/api/*",
+      "zone_name": "example.com",
+    },
+  ],
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "my-comments",
+      "database_name": "example-comments",
       "database_id": "<database-uuid>",
-      "preview_database_id": "<optional-preview-uuid>",
+      "migrations_dir": "./migrations",
+      // "preview_database_id": "<optional-preview-uuid>",
     },
   ],
 }
 ```
 
-TOML (`wrangler.toml`):
+TOML (`wrangler.toml`) for a single Worker that serves the site and API like flipthecoin.app:
 
 ```toml
+name = "example-app"
+compatibility_date = "2026-08-14"
+compatibility_flags = ["nodejs_compat"]
+main = ".output/server/index.mjs"
+assets = { directory = ".output/public", binding = "ASSETS" }
+
 [[d1_databases]]
 binding = "DB"
-database_name = "my-comments"
+database_name = "example-comments"
 database_id = "<database-uuid>"
-preview_database_id = "<optional-preview-uuid>"
+migrations_dir = "./migrations"
+
+[vars]
+NUXT_PUBLIC_SITE_URL = "https://example.com"
 ```
 
 The **binding name** (`DB`) is what your Worker sees as `env.DB`. Set the same name in the module:
@@ -51,6 +74,10 @@ export default defineNuxtConfig({
   },
 });
 ```
+
+The `wrangler.auth.jsonc` file from the migration workflow is for database migrations only. Keep the routes, bindings and `migrations_dir` in the Worker configuration that you deploy, and do not deploy with `wrangler.auth.jsonc`.
+
+Nitro 3 builds also write `.output/server/wrangler.json` and print a warning that `main` from your source config is overridden. Keep `main` set to `./.output/server/index.mjs` in your source config and deploy with that source config, for example `wrangler deploy --config comments/wrangler.json` or `wrangler deploy --config wrangler.toml`. Do not edit the generated file.
 
 At runtime the module reads the binding from the Cloudflare runtime env (`event.context.cloudflare.env` on Nitro 2 and NuxtHub, or `event.req.runtime.cloudflare.env` on Nitro 3). If it is missing, the API returns a 500 with a clear server-side error message.
 
@@ -221,6 +248,12 @@ Deploy however you deploy Nuxt on Cloudflare (Workers with the Nitro 3 `cloudfla
    ```bash
    npx wrangler d1 migrations apply my-comments --remote
    ```
+
+Deploy the Worker with the source Wrangler config that contains the routes and bindings. If the config is in a subdirectory, pass it with `--config`:
+
+```bash
+npx wrangler deploy --config comments/wrangler.json
+```
 
 Preview and production are separate databases. `--local` never touches remote; `--remote` never touches your machine. Set `NUXT_PUBLIC_SITE_URL` on the deployed Worker (Better Auth needs it — Cloudflare Workers does not provide one automatically).
 
