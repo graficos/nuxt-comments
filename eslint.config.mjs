@@ -17,6 +17,7 @@ export default createConfigForNuxt({
       'playground/.nuxt/**',
       'playground/.output/**',
       'playground/.wrangler/**',
+      'docs/**',
       'test/worker-configuration.d.ts',
       'coverage/**',
     ],

@@ -1,4 +1,7 @@
-# Cloudflare & D1
+---
+title: Cloudflare & D1
+description: Database creation, Wrangler binding, local development, migrations and production.
+---
 
 The MVP persistence backend is **Cloudflare D1**. `@graficos/nuxt-comments` only needs the **binding name** — it never provisions infrastructure, creates databases, or assumes a binding called `DB`.
 
@@ -171,4 +174,4 @@ Preview and production are separate databases. `--local` never touches remote; `
 
 - `nuxt dev` without a binding will return HTTP 500 for comment reads because there is no `event.context.cloudflare` context. Add `nitro-cloudflare-dev` or run via `wrangler dev`.
 - Public reads require no authentication, so you can develop the read UI without OAuth credentials.
-- For authenticated mutations in development you need a working Better Auth session. Email/password requires persistent storage and is **unavailable in database-less mode**; configure a Better Auth database or an OAuth provider. See [authentication.md#persistence](./authentication.md#persistence).
+- For authenticated mutations in development you need a working Better Auth session. Email/password requires persistent storage and is **unavailable in database-less mode**; configure a Better Auth database or an OAuth provider. See [authentication.md#persistence](./authentication.md#persistence-better-auth-needs-a-database).

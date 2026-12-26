@@ -1,4 +1,7 @@
-# Server API
+---
+title: Server API
+description: HTTP endpoints, validation, errors, pagination and deletion policy.
+---
 
 All routes live under the internal `/api/_comments` namespace so they cannot collide with application routes. The handlers are thin: they parse input, resolve the Better Auth session, and delegate to `CommentsService`.
 

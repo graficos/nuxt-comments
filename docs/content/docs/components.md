@@ -1,4 +1,7 @@
-# Components & composables
+---
+title: Components & composables
+description: Props, slots, events, composables and styling strategy.
+---
 
 All components are **unstyled**. They render semantic HTML with accessibility attributes and expose props, typed slots and events. The package ships no CSS, no Tailwind, no design system, and no provider logos.
 

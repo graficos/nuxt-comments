@@ -1,4 +1,7 @@
-# Authentication
+---
+title: Authentication
+description: Better Auth integration, providers and consumer-owned login UI.
+---
 
 `@graficos/nuxt-comments` does **not** implement authentication. It consumes the session provided by [`@nuxtjs/better-auth`](https://better-auth.nuxt.dev). This keeps provider coverage open-ended — Google, GitHub, Apple, Discord, email/password, or any other provider Better Auth supports — with no provider-specific code in this package.
 

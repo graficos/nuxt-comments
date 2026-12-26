@@ -1,0 +1,13 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "configuration",
+    "authentication",
+    "cloudflare-d1",
+    "components",
+    "api",
+    "privacy",
+    "adapters"
+  ]
+}

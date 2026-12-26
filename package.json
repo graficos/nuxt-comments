@@ -56,7 +56,7 @@
   "files": [
     "dist",
     "migrations",
-    "docs",
+    "docs/content/docs",
     "playground/README.md"
   ],
   "workspaces": [

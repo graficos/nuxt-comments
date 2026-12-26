@@ -1,4 +1,7 @@
-# Privacy & data erasure
+---
+title: Privacy & data erasure
+description: Stored personal data, the PII erasure primitive and controller duties.
+---
 
 `@graficos/nuxt-comments` is a **tool**, not a data controller. Your application
 (its operator) is the controller of the personal data stored in the comments

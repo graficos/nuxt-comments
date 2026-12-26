@@ -113,7 +113,7 @@ cannot" — is untested.
 
 **Why.** The public HTTP API (`resource.get`, `replies.get`, `reactions.get`,
 `users.delete`, plus mutations) is documented only in prose in
-`docs/api.md`. Consumers and tooling want a machine-readable contract.
+`docs/content/docs/api.md`. Consumers and tooling want a machine-readable contract.
 
 **Proposed**
 
@@ -121,7 +121,7 @@ cannot" — is untested.
   with request/response schemas matching `src/runtime/shared/types.ts`.
 - Prefer generating from the route table/type defs if cheap; otherwise hand-author
   and validate in CI so it cannot drift from the docs.
-- Link the spec from `README.md` and `docs/api.md`.
+- Link the spec from `README.md` and `docs/content/docs/api.md`.
 
 **Acceptance**
 

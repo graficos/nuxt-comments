@@ -1,4 +1,7 @@
-# Adapter architecture
+---
+title: Adapter architecture
+description: The CommentsStore boundary, ports and adapters, and the future GitHub Discussions design.
+---
 
 The domain and API layers never talk to D1 directly. They depend on a small interface, `CommentsStore`, and the shipped `D1CommentsStore` implements it. This boundary is what makes an alternative backend (or a mirror) possible without touching the API, services, composables, or components.
 

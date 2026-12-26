@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="100%" height="100%" role="img" aria-label="Threaded comments illustration with comment box, reactions, and reply thread">
+  <defs>
+    
+    <pattern id="nc-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#573938" stroke-width="1.5" stroke-opacity="0.65" />
+    </pattern>
+
+    
+    <pattern id="nc-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#f3d8d2" fill-opacity="0.09" />
+    </pattern>
+
+    
+    <filter id="nc-offset-shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="#171518" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  
+  <g id="layer-backdrop">
+    <rect x="0" y="0" width="860" height="440" rx="4" fill="#3a373c" />
+    <rect x="14" y="14" width="832" height="412" fill="url(#nc-dots)" />
+    
+    <rect x="14" y="14" width="832" height="12" fill="url(#nc-hatch)" />
+    <rect x="14" y="414" width="832" height="12" fill="url(#nc-hatch)" />
+    <rect x="14" y="14" width="832" height="412" fill="none" stroke="#9f4d3b" stroke-width="1.25" stroke-dasharray="5 4" stroke-opacity="0.55" />
+  </g>
+
+  
+  <g id="layer-connectors" fill="none" stroke="#c75d41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 225 224 L 225 256" stroke-dasharray="4 4" />
+    
+    <path d="M 380 296 L 414 296 L 414 146 L 444 146" stroke-dasharray="4 4" />
+    
+    <line x1="494" y1="154" x2="494" y2="346" stroke-opacity="0.85" />
+    
+    <path d="M 494 212 L 526 212" />
+    <path d="M 494 282 L 526 282" />
+    <path d="M 494 346 L 526 346" />
+  </g>
+
+  
+  <g id="comment-box" filter="url(#nc-offset-shadow)">
+    <rect x="56" y="56" width="338" height="168" fill="#432325" stroke="#c75d41" stroke-width="1.75" stroke-dasharray="6 4" />
+
+    
+    <g>
+      <circle cx="88" cy="88" r="14" fill="#2b181a" stroke="#e56b49" stroke-width="1.5" />
+      <rect x="114" y="79" width="96" height="8" rx="2" fill="#f3d8d2" fill-opacity="0.85" />
+      <rect x="114" y="93" width="58" height="6" rx="2" fill="#d49b90" fill-opacity="0.55" />
+      
+      <rect x="312" y="78" width="64" height="20" fill="#2b181a" stroke="#9f4d3b" stroke-width="1" stroke-dasharray="3 2" />
+    </g>
+
+    
+    <g>
+      <rect x="74" y="116" width="302" height="54" fill="#2b181a" fill-opacity="0.65" stroke="#7b3c35" stroke-width="1" />
+      <rect x="88" y="130" width="196" height="7" rx="2" fill="#e8c8c1" fill-opacity="0.45" />
+      <rect x="88" y="145" width="142" height="7" rx="2" fill="#e8c8c1" fill-opacity="0.3" />
+    </g>
+
+    
+    <g>
+      <rect x="74" y="185" width="22" height="22" fill="#2b181a" stroke="#9f4d3b" stroke-width="1" />
+      <rect x="104" y="185" width="22" height="22" fill="#2b181a" stroke="#9f4d3b" stroke-width="1" />
+      <rect x="134" y="185" width="22" height="22" fill="#2b181a" stroke="#9f4d3b" stroke-width="1" />
+
+      
+      <g id="btn-post-comment">
+        <rect x="282" y="182" width="94" height="28" fill="#e56b49" />
+        <rect x="298" y="193" width="62" height="6" rx="1" fill="#251314" fill-opacity="0.75" />
+      </g>
+    </g>
+  </g>
+
+  
+  <g id="reactions-bar" filter="url(#nc-offset-shadow)">
+    <rect x="56" y="256" width="324" height="80" fill="#432325" stroke="#c75d41" stroke-width="1.75" stroke-dasharray="6 4" />
+
+    
+    <rect x="74" y="270" width="74" height="6" rx="2" fill="#e56b49" fill-opacity="0.8" />
+
+    
+    <g id="reaction-1">
+      <rect x="74" y="286" width="68" height="34" fill="#e56b49" stroke="#f3d8d2" stroke-width="1" stroke-opacity="0.35" />
+      <circle cx="94" cy="303" r="7" fill="#251314" />
+      <rect x="110" y="299" width="20" height="8" rx="2" fill="#251314" fill-opacity="0.8" />
+    </g>
+
+    
+    <g id="reaction-2">
+      <rect x="152" y="286" width="64" height="34" fill="#2b181a" stroke="#9f4d3b" stroke-width="1.25" stroke-dasharray="4 3" />
+      <path d="M 172 310 C 164 304 164 295 170 294 C 173 293.5 175 295.5 176 297.5 C 177 295.5 179 293.5 182 294 C 188 295 188 304 180 310 L 176 313 Z" fill="#e56b49" />
+      <rect x="193" y="299" width="14" height="8" rx="2" fill="#f3d8d2" fill-opacity="0.6" />
+    </g>
+
+    
+    <g id="reaction-3">
+      <rect x="226" y="286" width="64" height="34" fill="#2b181a" stroke="#9f4d3b" stroke-width="1.25" stroke-dasharray="4 3" />
+      <circle cx="246" cy="303" r="7" fill="#c75d41" fill-opacity="0.55" />
+      <rect x="262" y="299" width="16" height="8" rx="2" fill="#f3d8d2" fill-opacity="0.5" />
+    </g>
+
+    
+    <g id="reaction-add">
+      <rect x="300" y="286" width="62" height="34" fill="#3a373c" stroke="#c75d41" stroke-width="1.25" stroke-dasharray="3 3" />
+      <path d="M 331 295 L 331 311 M 323 303 L 339 303" stroke="#f3d8d2" stroke-width="2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="thread-panel" filter="url(#nc-offset-shadow)">
+    <rect x="444" y="56" width="360" height="328" fill="#432325" stroke="#c75d41" stroke-width="1.75" stroke-dasharray="6 4" />
+
+    
+    <g id="thread-root">
+      <circle cx="494" cy="116" r="16" fill="#2b181a" stroke="#e56b49" stroke-width="1.75" />
+      <rect x="526" y="84" width="110" height="8" rx="2" fill="#f3d8d2" fill-opacity="0.9" />
+      <rect x="648" y="84" width="54" height="8" rx="2" fill="#c75d41" fill-opacity="0.6" />
+      <rect x="526" y="102" width="248" height="7" rx="2" fill="#e8c8c1" fill-opacity="0.45" />
+      <rect x="526" y="116" width="212" height="7" rx="2" fill="#e8c8c1" fill-opacity="0.35" />
+      
+      <rect x="526" y="135" width="44" height="18" fill="#2b181a" stroke="#9f4d3b" stroke-width="1" />
+      <rect x="578" y="135" width="44" height="18" fill="#2b181a" stroke="#9f4d3b" stroke-width="1" />
+    </g>
+
+    
+    <g id="thread-reply-1">
+      <rect x="526" y="176" width="256" height="72" fill="#2b181a" fill-opacity="0.7" stroke="#9f4d3b" stroke-width="1.25" stroke-dasharray="4 3" />
+      <circle cx="552" cy="204" r="11" fill="#432325" stroke="#c75d41" stroke-width="1.25" />
+      <rect x="574" y="192" width="84" height="7" rx="2" fill="#f3d8d2" fill-opacity="0.75" />
+      <rect x="574" y="207" width="188" height="6" rx="2" fill="#e8c8c1" fill-opacity="0.35" />
+      <rect x="574" y="221" width="134" height="6" rx="2" fill="#e8c8c1" fill-opacity="0.25" />
+    </g>
+
+    
+    <g id="thread-reply-2">
+      <rect x="526" y="260" width="256" height="58" fill="#2b181a" fill-opacity="0.55" stroke="#9f4d3b" stroke-width="1.25" stroke-dasharray="4 3" />
+      <circle cx="552" cy="289" r="11" fill="#432325" stroke="#c75d41" stroke-width="1.25" />
+      <rect x="574" y="276" width="70" height="7" rx="2" fill="#f3d8d2" fill-opacity="0.7" />
+      <rect x="574" y="291" width="164" height="6" rx="2" fill="#e8c8c1" fill-opacity="0.3" />
+    </g>
+
+    
+    <g id="thread-reply-3">
+      <rect x="526" y="330" width="174" height="34" fill="#3a373c" stroke="#c75d41" stroke-width="1.25" stroke-dasharray="3 3" />
+      <rect x="544" y="344" width="112" height="6" rx="2" fill="#f3d8d2" fill-opacity="0.55" />
+    </g>
+  </g>
+</svg>

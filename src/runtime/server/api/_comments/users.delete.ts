@@ -10,7 +10,7 @@ import { validationFailed } from '../../utils/errors'
  * caller may erase their own data, or a moderator whose session role matches
  * `comments.auth.adminRole`. This is a low-level primitive: deleting the
  * Better Auth user/session/account rows is the consumer's responsibility.
- * See docs/privacy.md.
+ * See docs/content/docs/privacy.md.
  */
 export default defineEventHandler(async (event) => {
   try {

@@ -11,6 +11,10 @@ playground/.nuxt
 playground/.output
 playground/.data
 playground/.wrangler
+docs/.next
+docs/.source
+docs/out
+docs/next-env.d.ts
 playground/playwright-report
 playground/test-results
 playground/blob-report

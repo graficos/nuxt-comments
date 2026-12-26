@@ -1,0 +1,15 @@
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/illustrations/*
+  Cache-Control: public, max-age=604800
+
+/api/search
+  Content-Type: application/json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

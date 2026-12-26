@@ -5,7 +5,7 @@ import type { DeleteUserDataResult } from '../repositories/comments-store'
 /**
  * Admin operation: delete a user and all their comments-domain data.
  *
- * Deletion policy (documented in docs/api.md):
+ * Deletion policy (documented in docs/content/docs/api.md):
  *   - Author snapshots (`author_name`/`author_image`) are cleared on every
  *     comment the user owns, including comments already soft-deleted before
  *     account deletion, so no display name or avatar survives.

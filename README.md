@@ -2,6 +2,8 @@
 
 [![E2E](https://github.com/graficos/nuxt-comments/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/graficos/nuxt-comments/actions/workflows/e2e.yml)
 
+📖 **Documentation:** <https://nuxt-comments.graficos.net>
+
 An embeddable, **unstyled** comments system for **Nuxt 4**, backed by **Cloudflare D1** and authenticated through the host application's **Better Auth** setup.
 
 `@graficos/nuxt-comments` is a reusable Nuxt module — not a hosted widget. It ships the threaded comments primitive (data model, API, composables, unstyled components) and leaves identity to [`@nuxtjs/better-auth`](https://better-auth.nuxt.dev) and presentation to you.
@@ -14,7 +16,7 @@ An embeddable, **unstyled** comments system for **Nuxt 4**, backed by **Cloudfla
 - 🔑 Server-side ownership checks (edit/delete your own comments only)
 - 🕳️ Soft deletion that preserves threads (`[deleted]` placeholders)
 - 🚫 Admin user deletion (`deleteCommentsUser`) with documented semantics
-- 🧹 PII erasure primitive (`DELETE /api/_comments/users/:userId`) that leaves no user id, name, avatar, body or reaction behind — see [privacy.md](./docs/privacy.md)
+- 🧹 PII erasure primitive (`DELETE /api/_comments/users/:userId`) that leaves no user id, name, avatar, body or reaction behind — see [privacy docs](https://nuxt-comments.graficos.net/docs/privacy)
 - 💪🏽 Shared validation, consistent HTTP error envelope (thanks to Valibot)
 - ⏱️ Rate-limiter extension point (Cloudflare-native integration documented)
 - 🎨 Unstyled, accessible components with typed slots and per-layer class props
@@ -45,14 +47,14 @@ Vue/Nuxt UI  ──►  Comments API (/api/_comments/...)  ──►  CommentsSe
 - Server route handlers are thin: parse → session → service → store.
 - `CommentsService` owns validation, authorization, ownership and deletion policy.
 - `D1CommentsStore` owns SQL. The domain never imports D1 types.
-- See [docs/adapters.md](./docs/adapters.md) for the future GitHub Discussions architecture (not implemented).
+- See [docs/adapters.md](https://nuxt-comments.graficos.net/docs/adapters) for the future GitHub Discussions architecture (not implemented).
 
 ## Requirements
 
 - Nuxt `>= 4.0.0`
-- [`@nuxtjs/better-auth`](https://better-auth.nuxt.dev) (installed automatically as a peer + module dependency in npm/pnpm; see [docs/authentication.md](./docs/authentication.md))
-- A Cloudflare D1 database and a Wrangler binding **for comments** (see [docs/cloudflare-d1.md](./docs/cloudflare-d1.md))
-- A **Better Auth database** for durable identities — or accept the [no-persistence fallback](./docs/authentication.md#persistence) (OAuth-only, no email/password, no server-side session revocation). Cloudflare D1 can host both the auth tables and the comments.
+- [`@nuxtjs/better-auth`](https://better-auth.nuxt.dev) (installed automatically as a peer + module dependency in npm/pnpm; see [docs/authentication.md](https://nuxt-comments.graficos.net/docs/authentication))
+- A Cloudflare D1 database and a Wrangler binding **for comments** (see [docs/cloudflare-d1.md](https://nuxt-comments.graficos.net/docs/cloudflare-d1))
+- A **Better Auth database** for durable identities — or accept the [no-persistence fallback](https://nuxt-comments.graficos.net/docs/authentication#no-persistence-the-default-without-nuxthub) (OAuth-only, no email/password, no server-side session revocation). Cloudflare D1 can host both the auth tables and the comments.
 - `wrangler` available to run migrations
 
 ## Install
@@ -131,7 +133,7 @@ NUXT_BETTER_AUTH_SECRET=<at least 32 random chars>
 NUXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-> **Auth persistence.** Better Auth stores users, sessions and accounts. Without a database, `@nuxtjs/better-auth` falls back to Better Auth's **in-memory adapter** (email/password unavailable, sessions do not survive the current isolate). Set `comments.auth.database.binding` to persist them in D1. See [docs/authentication.md#turnkey-d1-persistence-opt-in](./docs/authentication.md#persistence).
+> **Auth persistence.** Better Auth stores users, sessions and accounts. Without a database, `@nuxtjs/better-auth` falls back to Better Auth's **in-memory adapter** (email/password unavailable, sessions do not survive the current isolate). Set `comments.auth.database.binding` to persist them in D1. See [docs/authentication.md#turnkey-d1-persistence-opt-in](https://nuxt-comments.graficos.net/docs/authentication#persistence-better-auth-needs-a-database).
 
 Run the package migrations against your local D1. Either copy the shipped SQL into your own `migrations/` folder, or point a Wrangler config's `migrations_dir` at the package:
 
@@ -144,7 +146,7 @@ npx wrangler d1 migrations apply my-comments --local
 npx wrangler d1 migrations apply my-comments --remote
 ```
 
-> **Auth tables.** `migrations/auth/` holds Better Auth's tables and is only needed when you set `comments.auth.database.binding`. Wrangler's `migrations_dir` is not recursive, so apply it with a separate Wrangler config pointing at that folder. See [docs/authentication.md](./docs/authentication.md#turnkey-d1-persistence-opt-in).
+> **Auth tables.** `migrations/auth/` holds Better Auth's tables and is only needed when you set `comments.auth.database.binding`. Wrangler's `migrations_dir` is not recursive, so apply it with a separate Wrangler config pointing at that folder. See [docs/authentication.md](https://nuxt-comments.graficos.net/docs/authentication#turnkey-d1-persistence-opt-in).
 
 > **Upgrading.** `migrations/0002_user_id_nullable.sql` makes `comments.user_id` nullable so user erasure can leave no trace. Copy the new file (or re-point `migrations_dir`) and re-run `wrangler d1 migrations apply`; already-applied migrations are skipped.
 
@@ -156,19 +158,19 @@ Then use the component:
 </template>
 ```
 
-> **Component prefix.** Nuxt best practice is to prefix module exports, so the default `components.prefix` is `'Nuxt'` and the components are `<NuxtComments>`, `<NuxtComment>`, etc. Set `components.prefix: ''` to get the unprefixed `<Comments>` shown above. See [docs/configuration.md](./docs/configuration.md).
+> **Component prefix.** Nuxt best practice is to prefix module exports, so the default `components.prefix` is `'Nuxt'` and the components are `<NuxtComments>`, `<NuxtComment>`, etc. Set `components.prefix: ''` to get the unprefixed `<Comments>` shown above. See [docs/configuration.md](https://nuxt-comments.graficos.net/docs/configuration).
 
 ## Documentation
 
 | Document                                   | Contents                                                                                      |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| [Configuration](./docs/configuration.md)   | Module options, runtime config, env vars, pagination, reactions, limits, resource identifiers |
-| [Authentication](./docs/authentication.md) | Better Auth integration, providers, email-optional identity, consumer-owned login UI          |
-| [Cloudflare & D1](./docs/cloudflare-d1.md) | Database creation, Wrangler binding, local development, migrations, production                |
-| [Components](./docs/components.md)         | `<NuxtComments>` props/slots/events, composables, types, styling strategy                     |
-| [Server API](./docs/api.md)                | Endpoints, validation, errors, pagination, deletion policy                                    |
-| [Privacy & erasure](./docs/privacy.md)     | Stored personal data, the PII erasure primitive, account-deletion recipe, controller duties   |
-| [Adapters](./docs/adapters.md)             | `CommentsStore` boundary, D1 adapter, future GitHub Discussions architecture                  |
+| [Configuration](https://nuxt-comments.graficos.net/docs/configuration)   | Module options, runtime config, env vars, pagination, reactions, limits, resource identifiers |
+| [Authentication](https://nuxt-comments.graficos.net/docs/authentication) | Better Auth integration, providers, email-optional identity, consumer-owned login UI          |
+| [Cloudflare & D1](https://nuxt-comments.graficos.net/docs/cloudflare-d1) | Database creation, Wrangler binding, local development, migrations, production                |
+| [Components](https://nuxt-comments.graficos.net/docs/components)         | `<NuxtComments>` props/slots/events, composables, types, styling strategy                     |
+| [Server API](https://nuxt-comments.graficos.net/docs/api)                | Endpoints, validation, errors, pagination, deletion policy                                    |
+| [Privacy & erasure](https://nuxt-comments.graficos.net/docs/privacy)     | Stored personal data, the PII erasure primitive, account-deletion recipe, controller duties   |
+| [Adapters](https://nuxt-comments.graficos.net/docs/adapters)             | `CommentsStore` boundary, D1 adapter, future GitHub Discussions architecture                  |
 | [Playground](./playground/README.md)       | Running the demo app locally, OAuth setup                                                     |
 
 ## Development

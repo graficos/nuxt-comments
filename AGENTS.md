@@ -13,7 +13,7 @@ components, while leaving identity to `@nuxtjs/better-auth` and presentation to 
 - `test/` — Vitest suites: `unit/`, `api/` (Miniflare D1), `nuxt/` (component env), `module/`, plus
   `helpers/` and `mocks/`.
 - `migrations/` — D1 SQL migrations for the comments tables; `migrations/auth/` holds Better Auth's tables.
-- `docs/` — consumer documentation and `docs/solutions/` (locally captured engineering learnings).
+- `docs/` — Fumadocs documentation site (`docs/content/docs/` holds consumer documentation, published separately to https://nuxt-comments.graficos.net); `docs/solutions/` holds private engineering learnings that are not published.
 - `.changeset/` — Changesets config and pending release notes.
 - `.github/workflows/` — `ci.yml` (lint + tests), `e2e.yml` (Playwright), `publish.yml` (Changesets release).
 - `CONCEPTS.md` — shared domain vocabulary (entities, processes, status concepts).
@@ -133,7 +133,7 @@ flowchart TD
   per-viewer and hydrate client-side through the batch reactions endpoint, then merge in. Mutations are
   optimistic where safe and reconciled by a refresh.
 
-See `docs/adapters.md` for the boundary in depth.
+See `docs/content/docs/adapters.md` for the boundary in depth.
 
 ## Testing Strategy
 
@@ -157,7 +157,7 @@ See `docs/adapters.md` for the boundary in depth.
 - **Authorization.** Edit/delete are owner-only, enforced server-side; moderation reads `session.user.role`
   server-side and is never trusted from the client.
 - **PII erasure.** `deleteCommentsUser` / `DELETE /api/_comments/users/:userId` scrub the comments domain
-  only; the package stores no email or auth rows. See `docs/privacy.md`.
+  only; the package stores no email or auth rows. See `docs/content/docs/privacy.md`.
 - **Injection safety.** Comment bodies are stored and rendered as plain text; the package never uses `v-html`.
 - **No admin endpoint.** The package ships no admin HTTP route; consumers wire `deleteCommentsUser` behind
   their own auth-gated routes.
@@ -208,13 +208,13 @@ Other extension points:
 ## Further Reading
 
 - [README.md](./README.md) — overview, install, minimal setup.
-- [docs/configuration.md](./docs/configuration.md) — module options and runtime config.
-- [docs/api.md](./docs/api.md) — HTTP endpoints, validation, deletion policy.
-- [docs/components.md](./docs/components.md) — component props/slots/events and composables.
-- [docs/authentication.md](./docs/authentication.md) — Better Auth integration and providers.
-- [docs/cloudflare-d1.md](./docs/cloudflare-d1.md) — D1 setup, migrations, deployment.
-- [docs/privacy.md](./docs/privacy.md) — stored personal data and erasure.
-- [docs/adapters.md](./docs/adapters.md) — the `CommentsStore` boundary.
+- [docs/content/docs/configuration.md](./docs/content/docs/configuration.md) — module options and runtime config.
+- [docs/content/docs/api.md](./docs/content/docs/api.md) — HTTP endpoints, validation, deletion policy.
+- [docs/content/docs/components.md](./docs/content/docs/components.md) — component props/slots/events and composables.
+- [docs/content/docs/authentication.md](./docs/content/docs/authentication.md) — Better Auth integration and providers.
+- [docs/content/docs/cloudflare-d1.md](./docs/content/docs/cloudflare-d1.md) — D1 setup, migrations, deployment.
+- [docs/content/docs/privacy.md](./docs/content/docs/privacy.md) — stored personal data and erasure.
+- [docs/content/docs/adapters.md](./docs/content/docs/adapters.md) — the `CommentsStore` boundary.
 - [playground/README.md](./playground/README.md) — running the demo and e2e tests.
 - [CONCEPTS.md](./CONCEPTS.md) — shared domain vocabulary.
 - [ToDo.md](./ToDo.md) — prioritised follow-up work.
