@@ -82,8 +82,8 @@ pnpm add -D nitro-cloudflare-dev
 ```ts
 export default defineNuxtConfig({
   modules: [
-    // @nuxtjs/better-auth is auto-installed via moduleDependencies —
-    // you do not need to list it here (listing it is harmless).
+    // Nuxt registers @nuxtjs/better-auth through moduleDependencies.
+    // You do not need to list it here (listing it is harmless).
     "@graficos/nuxt-comments",
   ],
 
