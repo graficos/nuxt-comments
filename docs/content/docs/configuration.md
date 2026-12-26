@@ -161,7 +161,7 @@ comments: {
 
 You can also set it at runtime with `NUXT_PUBLIC_COMMENTS_API_BASE`. The module still registers its server handlers under `/api/_comments`; `apiBase` changes only the client requests.
 
-Cross-origin requests send cookies (`credentials: 'include'`). The API host must allow the site origin with CORS headers (`Access-Control-Allow-Origin: https://example.com` and `Access-Control-Allow-Credentials: true`) and answer preflight requests for the HTTP methods and headers that `useComments` uses. Better Auth handles sign-in separately: configure its client `baseURL` and trusted origins for the same API origin. If the API is on a different site, the session cookies also need `SameSite=None` and `Secure`. A subdomain of the same site, such as `comments.example.com`, keeps the default `SameSite=Lax` cookies working.
+Cross-origin requests send cookies (`credentials: 'include'`). The API host must allow the site origin with CORS headers (`Access-Control-Allow-Origin: https://example.com` and `Access-Control-Allow-Credentials: true`) and answer preflight requests for the HTTP methods and headers that `useComments` uses. Better Auth handles sign-in separately: configure its client `baseURL` and trusted origins for the same API origin. If the API is on a different site, the session cookies also need `SameSite=None` and `Secure`. A subdomain of the same site, such as `comments.example.com`, keeps the default `SameSite=Lax` cookies working. See [Static sites & separate API](./static-deployment.md).
 
 ## Resource identifiers
 

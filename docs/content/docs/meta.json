@@ -5,6 +5,7 @@
     "configuration",
     "authentication",
     "cloudflare-d1",
+    "static-deployment",
     "components",
     "api",
     "privacy",
