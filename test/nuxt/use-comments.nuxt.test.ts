@@ -288,4 +288,39 @@ describe('useComments async state', () => {
       nuxtApp.payload.serverRendered = false
     }
   })
+
+  it('uses the configured apiBase and sends credentials for every request', async () => {
+    const runtimeConfig = useRuntimeConfig()
+    const comments = runtimeConfig.public.comments as { apiBase: string }
+    const originalApiBase = comments.apiBase
+    comments.apiBase = 'https://comments.example.test/custom/'
+    try {
+      listResponses.push(page([{ id: 'c1' }]))
+      reactionsResponses.push({ items: [] })
+      replyResponses.push(page([{ id: 'r1' }]))
+      listResponses.push({ id: 'c1', body: 'edited', updatedAt: 't1' })
+      listResponses.push({ id: 'c2' })
+      listResponses.push({ id: 'r2', parentId: 'c1' })
+
+      const { state } = mount(ref('a'))
+      await flushPromises()
+      await state.loadReplies('c1')
+      await state.updateComment('c1', 'edited')
+      await state.createComment('hello')
+      await state.reply('c1', 'reply')
+      await state.deleteComment('c1')
+      await state.react('c1', 'like')
+      await state.unreact('c1', 'like')
+
+      const urls = fetchMock.mock.calls.map(call => urlOf(call))
+      expect(urls.length).toBeGreaterThanOrEqual(9)
+      expect(urls.every(url => url.startsWith('https://comments.example.test/custom/'))).toBe(true)
+      for (const call of fetchMock.mock.calls) {
+        expect((call[1] as { credentials?: string } | undefined)?.credentials).toBe('include')
+      }
+    }
+    finally {
+      comments.apiBase = originalApiBase
+    }
+  })
 })

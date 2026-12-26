@@ -1,6 +1,13 @@
 import type { CommentsMessages } from './runtime/shared/messages'
 
 export interface ModuleOptions {
+  /**
+   * Base URL for comments API requests made by `useComments`.
+   * Use a relative path for a same-origin API, or an absolute URL for a
+   * separate API host. The module's server handlers stay under `/api/_comments`.
+   * @default '/api/_comments'
+   */
+  apiBase?: string
   database?: {
     /** D1 binding name configured in the consumer's Wrangler file. @default 'DB' */
     binding?: string
@@ -70,6 +77,7 @@ export interface RuntimeConfigComments {
 }
 
 export interface RuntimeConfigPublicComments {
+  apiBase: string
   pagination: Required<NonNullable<NonNullable<ModuleOptions['pagination']>>>
   reactions: Required<NonNullable<NonNullable<ModuleOptions['reactions']>>>
   limits: Required<NonNullable<NonNullable<ModuleOptions['limits']>>>

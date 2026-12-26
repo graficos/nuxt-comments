@@ -14,6 +14,7 @@ export function useRuntimeConfig() {
     comments: { databaseBinding: 'DB', rateLimiter: 'memory', adminRole: 'admin' },
     public: {
       comments: {
+        apiBase: '/api/_comments',
         pagination: { pageSize: 20, maxPageSize: 100 },
         reactions: { enabled: true, types: ['like', 'heart'] },
         limits: { maxBodyLength: 4000, maxResourceLength: 512 },

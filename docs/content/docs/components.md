@@ -229,8 +229,12 @@ state after a mutation (for example the built-in `<Comments>` prepends a posted 
 counts, and shows the `[deleted]` tombstone after deleting a reply) instead of refetching.
 
 The top-level list is **server-rendered** via `useAsyncData` (public content), so comments appear in the SSR
-HTML. Reactions are per-viewer: they are fetched client-side after hydration through the batch reactions
+HTML. On prerendered pages, the server fetch is skipped at build time and the client loads the first page after
+hydration. Reactions are per-viewer: they are fetched client-side after hydration through the batch reactions
 endpoint and merged in, keeping the SSR payload free of viewer-specific state.
+
+Requests use `runtimeConfig.public.comments.apiBase` (default `/api/_comments`). See
+[configuration.md](./configuration.md#separate-api-host) for separate API hosts.
 
 ### `useCommentsSession()`
 

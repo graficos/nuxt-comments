@@ -37,6 +37,7 @@ export const db = undefined
 }
 
 const defaults: ModuleOptions = {
+  apiBase: '/api/_comments',
   database: {
     binding: 'DB',
   },
@@ -115,6 +116,7 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.options.runtimeConfig.public.comments = defu(
       nuxt.options.runtimeConfig.public.comments as Record<string, unknown> | undefined,
       {
+        apiBase: options.apiBase ?? '/api/_comments',
         pagination: options.pagination,
         reactions: { ...options.reactions, types: reactionTypes },
         limits: options.limits,

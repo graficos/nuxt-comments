@@ -15,6 +15,7 @@ Secrets and authentication configuration do **not** belong to this module; they 
 ```ts
 export default defineNuxtConfig({
   comments: {
+    apiBase: '/api/_comments',
     database: {
       binding: 'DB',
     },
@@ -52,6 +53,7 @@ export default defineNuxtConfig({
 
 | Option | Type | Default | Description |
 |---|---|---|---|
+| `apiBase` | `string` | `'/api/_comments'` | Base URL for comments API requests made by `useComments`. Use a relative path for a same-origin API, or an absolute URL for a separate API host. The module's server handlers stay under `/api/_comments`. See [Separate API host](#separate-api-host). |
 | `database.binding` | `string` | `'DB'` | Name of the D1 binding to read from `event.context.cloudflare.env`. Must match your Wrangler file. |
 | `auth.database.binding` | `string` | – | D1 binding holding Better Auth's tables. **Opt-in:** when set, Better Auth is backed by D1 (email/password, sessions, revocation). Omit to leave Better Auth on its in-memory default. See [authentication.md](./authentication.md#turnkey-d1-persistence-opt-in). |
 | `auth.adminRole` | `string` | `'admin'` | Role name that grants moderation authority — erasing another user's data via `DELETE /api/_comments/users/:userId`. **Server-only** (never in the public runtime config or sent to clients); read from the Better Auth server session. Must match the role string Better Auth puts on `session.user.role`. See [authentication.md](./authentication.md#moderation--admin-role) and [privacy.md](./privacy.md). |
@@ -126,6 +128,7 @@ Both forms are the same components. The module registers them explicitly with `a
 
 | Key | Description |
 |---|---|
+| `apiBase` | Resolved from `apiBase`. Base URL for `useComments` requests. |
 | `pagination` | `{ pageSize, maxPageSize }` |
 | `reactions` | `{ enabled, types }` |
 | `limits` | `{ maxBodyLength, maxResourceLength }` |
@@ -140,10 +143,25 @@ Nuxt maps runtime config to environment variables with the `NUXT_` prefix. For e
 ```bash
 NUXT_COMMENTS_DATABASE_BINDING=COMMENTS_DB
 # public config (client-visible — never put secrets here):
+NUXT_PUBLIC_COMMENTS_API_BASE=https://comments.example.com/api/_comments
 NUXT_PUBLIC_COMMENTS_PAGINATION_PAGE_SIZE=50
 ```
 
 Because `reactions.types` is an array, configure it through the module option rather than an environment variable.
+
+### Separate API host
+
+`apiBase` controls where `useComments` sends its requests. The default `/api/_comments` uses the same origin. Set an absolute URL to call a comments API that runs on another origin:
+
+```ts
+comments: {
+  apiBase: 'https://comments.example.com/api/_comments',
+}
+```
+
+You can also set it at runtime with `NUXT_PUBLIC_COMMENTS_API_BASE`. The module still registers its server handlers under `/api/_comments`; `apiBase` changes only the client requests.
+
+Cross-origin requests send cookies (`credentials: 'include'`). The API host must allow the site origin with CORS headers (`Access-Control-Allow-Origin: https://example.com` and `Access-Control-Allow-Credentials: true`) and answer preflight requests for the HTTP methods and headers that `useComments` uses. Better Auth handles sign-in separately: configure its client `baseURL` and trusted origins for the same API origin. If the API is on a different site, the session cookies also need `SameSite=None` and `Secure`. A subdomain of the same site, such as `comments.example.com`, keeps the default `SameSite=Lax` cookies working.
 
 ## Resource identifiers
 

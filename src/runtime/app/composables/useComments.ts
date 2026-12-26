@@ -54,8 +54,6 @@ interface CommentPage {
   hasMore: boolean
 }
 
-const API_BASE = '/api/_comments'
-
 /**
  * Composable for interacting with the comments API for a given resource.
  *
@@ -70,6 +68,8 @@ const API_BASE = '/api/_comments'
 export function useComments(resource: string | Ref<string>, options?: UseCommentsOptions): UseCommentsReturn {
   const config = useRuntimeConfig()
   const defaultLimit = options?.limit ?? config.public.comments?.pagination?.pageSize ?? 20
+  const configuredApiBase = config.public.comments?.apiBase ?? '/api/_comments'
+  const apiBase = configuredApiBase.replace(/\/+$/, '') || '/api/_comments'
 
   const resourceRef: Ref<string> = typeof resource === 'string' ? ref(resource) : resource
 
@@ -114,9 +114,10 @@ export function useComments(resource: string | Ref<string>, options?: UseComment
   }
 
   function fetchPage(resource: string, cursor?: string | null): Promise<CommentPage> {
-    const path = `${API_BASE}/${encodeResource(resource)}`
+    const path = `${apiBase}/${encodeResource(resource)}`
     return requestFetch<CommentPage>(path, {
       query: { limit: defaultLimit, cursor: cursor ?? undefined },
+      credentials: 'include',
     })
   }
 
@@ -213,11 +214,12 @@ export function useComments(resource: string | Ref<string>, options?: UseComment
     repliesInFlight.add(commentId)
     const epoch = resourceEpoch
     try {
-      const payload = await requestFetch<CommentPage>(`${API_BASE}/threads/${encodeURIComponent(commentId)}/replies`, {
+      const payload = await requestFetch<CommentPage>(`${apiBase}/threads/${encodeURIComponent(commentId)}/replies`, {
         query: {
           limit: defaultLimit,
           cursor: replyCursors.value[commentId] ?? undefined,
         },
+        credentials: 'include',
       })
       // The resource changed while this was in flight: drop the stale result.
       if (epoch !== resourceEpoch) return
@@ -273,8 +275,9 @@ export function useComments(resource: string | Ref<string>, options?: UseComment
     const ids = [...new Set(items.map(c => c.id))]
     if (ids.length === 0) return
     try {
-      const payload = await requestFetch<{ items: ReactionSummary[] }>(`${API_BASE}/threads/reactions`, {
+      const payload = await requestFetch<{ items: ReactionSummary[] }>(`${apiBase}/threads/reactions`, {
         query: { ids: ids.join(',') },
+        credentials: 'include',
       })
       applyReactionSummaries(payload.items)
     }
@@ -304,16 +307,16 @@ export function useComments(resource: string | Ref<string>, options?: UseComment
   }
 
   async function createComment(body: string): Promise<Comment> {
-    const path = `${API_BASE}/${encodeResource(resourceRef.value)}`
-    return await requestFetch<Comment>(path, { method: 'POST', body: { body } })
+    const path = `${apiBase}/${encodeResource(resourceRef.value)}`
+    return await requestFetch<Comment>(path, { method: 'POST', body: { body }, credentials: 'include' })
   }
 
   async function reply(parentId: string, body: string): Promise<Comment> {
-    return await requestFetch<Comment>(`${API_BASE}/threads/${parentId}/replies`, { method: 'POST', body: { body } })
+    return await requestFetch<Comment>(`${apiBase}/threads/${parentId}/replies`, { method: 'POST', body: { body }, credentials: 'include' })
   }
 
   async function updateComment(commentId: string, body: string): Promise<Comment> {
-    const updated = await requestFetch<Comment>(`${API_BASE}/threads/${commentId}`, { method: 'PATCH', body: { body } })
+    const updated = await requestFetch<Comment>(`${apiBase}/threads/${commentId}`, { method: 'PATCH', body: { body }, credentials: 'include' })
     // Reflect the edit in place so the UI updates without a refetch. Only the
     // server-owned fields are copied; reaction/reply state stays intact.
     patchComment(commentId, { body: updated.body, updatedAt: updated.updatedAt })
@@ -321,15 +324,15 @@ export function useComments(resource: string | Ref<string>, options?: UseComment
   }
 
   async function deleteComment(commentId: string): Promise<void> {
-    await requestFetch(`${API_BASE}/threads/${commentId}`, { method: 'DELETE' })
+    await requestFetch(`${apiBase}/threads/${commentId}`, { method: 'DELETE', credentials: 'include' })
   }
 
   async function react(commentId: string, type: string): Promise<void> {
-    await requestFetch(`${API_BASE}/threads/${commentId}/reactions`, { method: 'POST', body: { type } })
+    await requestFetch(`${apiBase}/threads/${commentId}/reactions`, { method: 'POST', body: { type }, credentials: 'include' })
   }
 
   async function unreact(commentId: string, type: string): Promise<void> {
-    await requestFetch(`${API_BASE}/threads/${commentId}/reactions/${encodeURIComponent(type)}`, { method: 'DELETE' })
+    await requestFetch(`${apiBase}/threads/${commentId}/reactions/${encodeURIComponent(type)}`, { method: 'DELETE', credentials: 'include' })
   }
 
   /** Patch a comment in place (top-level or nested reply) with the given changes. */

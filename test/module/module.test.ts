@@ -23,6 +23,7 @@ describe('nuxt-comments module (static)', () => {
     const bare = { options: {} } as Nuxt
     const options = await Module.getOptions!({}, bare) as ModuleOptions
     expect(options).toMatchObject({
+      apiBase: '/api/_comments',
       database: { binding: 'DB' },
       pagination: { pageSize: 20, maxPageSize: 100 },
       reactions: { enabled: true },
@@ -54,6 +55,7 @@ describe('nuxt-comments module (installed in the playground app)', () => {
     // adminRole is server-only moderation config
     expect(nuxt.options.runtimeConfig.comments?.adminRole).toBe('admin')
     const pub = nuxt.options.runtimeConfig.public?.comments
+    expect(pub?.apiBase).toBe('/api/_comments')
     expect(pub?.pagination?.pageSize).toBe(20)
     expect(pub?.reactions?.enabled).toBe(true)
     // the playground configures three reaction types, without duplicates
