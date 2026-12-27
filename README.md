@@ -175,7 +175,7 @@ Then use the component:
 | [Configuration](https://nuxt-comments.graficos.net/docs/configuration)   | Module options, runtime config, env vars, pagination, reactions, limits, resource identifiers |
 | [Authentication](https://nuxt-comments.graficos.net/docs/authentication) | Better Auth integration, providers, email-optional identity, consumer-owned login UI          |
 | [Cloudflare & D1](https://nuxt-comments.graficos.net/docs/cloudflare-d1) | Database creation, Wrangler binding, local development, migrations, production                |
-| [Static sites & separate API](https://nuxt-comments.graficos.net/docs/static-deployment) | Prerendered sites, separate comments Workers, proxy and CORS setup                            |
+| [Static deployments & standalone comments Worker](https://nuxt-comments.graficos.net/docs/static-deployment) | Prerendered sites, standalone comments Workers, proxy and CORS setup                       |
 | [Components](https://nuxt-comments.graficos.net/docs/components)         | `<NuxtComments>` props/slots/events, composables, types, styling strategy                     |
 | [Server API](https://nuxt-comments.graficos.net/docs/api)                | Endpoints, validation, errors, pagination, deletion policy                                    |
 | [Privacy & erasure](https://nuxt-comments.graficos.net/docs/privacy)     | Stored personal data, the PII erasure primitive, account-deletion recipe, controller duties   |

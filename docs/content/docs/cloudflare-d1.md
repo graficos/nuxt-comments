@@ -17,7 +17,7 @@ Wrangler prints the binding snippet and offers to add it to your Wrangler file. 
 
 A working Cloudflare Worker configuration also needs `main`, `compatibility_flags: ["nodejs_compat"]` and, for a separate comments Worker, a route. The examples below follow the setups used by graficos.net and flipthecoin.app.
 
-JSONC (`wrangler.jsonc` / `wrangler.json`) for a separate comments Worker like graficos.net (see [Static sites & separate API](./static-deployment.md)):
+JSONC (`wrangler.jsonc` / `wrangler.json`) for a separate comments Worker like graficos.net (see [Static deployments & standalone comments Worker](./static-deployment.md)):
 
 ```jsonc
 {

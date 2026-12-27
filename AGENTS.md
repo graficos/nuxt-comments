@@ -13,9 +13,9 @@ components, while leaving identity to `@nuxtjs/better-auth` and presentation to 
 - `test/` — Vitest suites: `unit/`, `api/` (Miniflare D1), `nuxt/` (component env), `module/`, plus
   `helpers/` and `mocks/`.
 - `migrations/` — D1 SQL migrations for the comments tables; `migrations/auth/` holds Better Auth's tables.
-- `docs/` — Fumadocs documentation site (`docs/content/docs/` holds consumer documentation, published separately to https://nuxt-comments.graficos.net); `docs/solutions/` holds private engineering learnings that are not published.
+- `docs/` — Docus (Nuxt 4) documentation site (`docs/content/docs/` holds consumer documentation, statically generated and deployed directly to Cloudflare at https://nuxt-comments.graficos.net; see `docs/AGENTS.md`); `docs/solutions/` holds private engineering learnings that are not published.
 - `.changeset/` — Changesets config and pending release notes.
-- `.github/workflows/` — `ci.yml` (lint + tests), `e2e.yml` (Playwright), `publish.yml` (Changesets release).
+- `.github/workflows/` — `ci.yml` (lint + tests), `e2e.yml` (Playwright), `publish.yml` (Changesets release). The docs site deploys directly with `pnpm --dir docs run deploy` (no docs workflow).
 - `CONCEPTS.md` — shared domain vocabulary (entities, processes, status concepts).
 - `ToDo.md` — prioritised backlog of follow-up work.
 - Root config: `package.json`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.ts`,

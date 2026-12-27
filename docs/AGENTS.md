@@ -1,28 +1,35 @@
-# Fumadocs
+# Docus docs site
 
-This site is built with [Fumadocs](https://fumadocs.dev) on Next.js. The APIs and conventions of Fumadocs may differ from your training data, so check its docs for the task at hand:
+This site is built with [Docus](https://docus.dev) (a Nuxt layer on Nuxt 4, Nuxt Content and Nuxt UI). It is a static site: `nuxt generate` writes `.output/public`, which is deployed to the assets-only Cloudflare Worker `graficos-net-nuxt-comments-docs` via `wrangler deploy` from this directory. There is no GitHub Actions deploy workflow.
 
-- Writing pages: https://fumadocs.dev/docs/next/markdown.md
-- Organizing pages and folders: https://fumadocs.dev/docs/next/page-conventions.md
-- Customizing the UI: https://fumadocs.dev/docs/next/guides/customize-ui.md
-- Changing the theme and colors: https://fumadocs.dev/docs/ui/theme.md
-- Upgrading Fumadocs: https://fumadocs.dev/docs/next/upgrade.md
-- Other tasks: https://fumadocs.dev/llms.txt lists every docs page.
+## Commands
 
-<!-- BEGIN:nextjs-agent-rules -->
+```bash
+pnpm --dir docs dev       # dev server at http://localhost:3200
+pnpm --dir docs build     # static generate to docs/.output/public + copy markdown twins
+pnpm --dir docs start     # serve the built output at http://localhost:3200
+pnpm --dir docs run deploy    # build + wrangler deploy (direct to Cloudflare)
+```
 
-## This is NOT the Next.js you know
+## Structure
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+- `content/docs/*.md` — consumer documentation, mapped to `/docs/*`; `index.md` is `/docs`.
+- `app/pages/index.vue` — custom interactive landing page. Its presence makes Docus skip the landing content collection and use this Vue page for `/`.
+- `app/pages/[[lang]]/[...slug].vue` — docs page override (single-language, custom header/actions, no OG image).
+- `app/components/` — overrides of Docus components (`AppHeaderLeft`, `AppFooter`, `DocsAsideLeftBody`, `AppHeaderBody`, `DocsPageHeaderLinks`) plus `GraficosLogo` and the ported `home/comments-demo/` Vue components.
+- `app/app.config.ts` — Docus/Nuxt UI configuration (branding, GitHub, SEO schema, header theme, prose cards).
+- `app/app.css` — graficos.net palette, Nuxt UI semantic tokens, prose styles, header/sidebar styles.
+- `shared/docs-routes.ts` — canonical docs route order, reused by sidebar sorting and the sitemap source.
+- `server/api/__sitemap__/urls.ts` — sitemap URLs for `/` and the docs routes.
+- `scripts/copy-markdown-twins.mjs` — copies prerendered `/raw/...md` files to the Docus `.md` twin URLs (`/docs.md`, `/docs/*.md`) after generate.
+- `public/` — static assets (`icon.svg`, `opengraph-image.png`, `illustrations/comments-demo.svg`, `_headers`).
+- `wrangler.json` — assets-only Worker config (`assets.directory: ./.output/public`, custom domain `nuxt-comments.graficos.net`).
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Notes
 
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+- The old Fumadocs `meta.json` ordering is replaced by `shared/docs-routes.ts` and `sortNavigation` in `app/utils/navigation-order.ts`.
+- Search is Docus/Nuxt UI ContentSearch (Fuse.js client-side over the generated `__nuxt_content/docs/sql_dump.txt`). It works on the static build; there is no `/api/search` route anymore.
+- Fonts (IBM Plex Sans, IBM Plex Mono, Montserrat 900 italic) are downloaded and served by `@nuxt/fonts`; the theme uses the same `--font-ibm-sans` / `--font-ibm-mono` / `--font-montserrat` names as the old site.
+- OG images are intentionally disabled (`ogImage.enabled: false`). Only the homepage has a static OG image (`public/opengraph-image.png`), set in `app/pages/index.vue`; docs pages have no `og:image`.
+- `mcp: false` — the site is static assets only, so no MCP endpoint. LLM files (`/llms.txt`, `/llms-full.txt`), raw markdown (`/raw/...` plus `.md` twins), `sitemap.xml`, `robots.txt`, `/sitemap.md`, `/openapi.json`, and `/.well-known/api-catalog` are prerendered.
+- Deploy is direct: run `pnpm --dir docs run deploy` with Wrangler authenticated (`CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` in the environment if not logged in locally).

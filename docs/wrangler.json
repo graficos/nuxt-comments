@@ -3,7 +3,7 @@
   "name": "graficos-net-nuxt-comments-docs",
   "compatibility_date": "2025-07-20",
   "assets": {
-    "directory": "./out",
+    "directory": "./.output/public",
     "not_found_handling": "404-page"
   },
   "routes": [

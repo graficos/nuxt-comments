@@ -1,1 +1,0 @@
-nuxt-comments homepage with an interactive threaded comments demo

@@ -1,11 +1,13 @@
-/_next/static/*
+/_nuxt/*
   Cache-Control: public, max-age=31536000, immutable
 
 /illustrations/*
   Cache-Control: public, max-age=604800
 
-/api/search
-  Content-Type: application/json
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+
+/raw/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /*

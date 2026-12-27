@@ -1,12 +1,28 @@
 ---
-title: Static sites & separate API
-description: Deploy prerendered pages and a separate comments Worker.
+title: Static deployments & standalone comments Worker
+description: Deploy a static frontend and run the comments backend as an independent Cloudflare Worker.
 ---
 
 `@graficos/nuxt-comments` works in two layouts:
 
 - **Single Nuxt app**: one Nuxt build serves the pages and the comments API. Follow [Cloudflare & D1](./cloudflare-d1.md).
-- **Static site and comments Worker**: an assets-only static site renders the comments UI. A second Nuxt app runs the comments API, Better Auth and D1. This page describes this layout. The examples follow the graficos.net setup.
+- **Static deployment and standalone comments Worker**: deploy your frontend as static assets and run the comments backend as an independent Cloudflare Worker. The Worker is a separate Nuxt application that provides the comments API, authentication (Better Auth) and database access (D1). It can be deployed independently of your frontend and consumed by any website. This page describes this layout. The examples follow the graficos.net setup.
+
+```text
+https://example.com
+┌──────────────────────────────┐
+│ Static site (assets only)    │
+│ prerendered pages + comments │
+└──────────────┬───────────────┘
+               │ /api/_comments/*, /api/auth/* (route, or CORS to a separate origin)
+               ▼
+┌──────────────────────────────┐
+│ Comments Worker (Nuxt)       │
+│ comments API + Better Auth   │
+└──────────────┬───────────────┘
+               ▼
+        Cloudflare D1
+```
 
 ## Same-origin route (recommended)
 
