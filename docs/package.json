@@ -10,7 +10,7 @@
     "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
-    "@graficos/g-button": "^0.2.1",
+    "@graficos/g-button": "^0.2.2",
     "@graficos/g-dashed-box": "^0.3.0",
     "@graficos/g-docs-layout": "^0.3.0",
     "@graficos/g-footer": "^0.2.2",

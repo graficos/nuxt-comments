@@ -192,8 +192,8 @@ importers:
   docs:
     dependencies:
       '@graficos/g-button':
-        specifier: ^0.2.1
-        version: 0.2.1(vue@3.5.48(typescript@5.9.3))
+        specifier: ^0.2.2
+        version: 0.2.2(vue@3.5.48(typescript@5.9.3))
       '@graficos/g-dashed-box':
         specifier: ^0.3.0
         version: 0.3.0(vue@3.5.48(typescript@5.9.3))
@@ -1284,8 +1284,8 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@graficos/g-button@0.2.1':
-    resolution: {integrity: sha512-QfB/VKJosCK8vcUpWHNdLRCmyA1hiOAhZU32rZ8zGxp+OEvL3xG/QVE4b3cl0uvdFIgzJjf6juJu2MTMBC8ykQ==}
+  '@graficos/g-button@0.2.2':
+    resolution: {integrity: sha512-z50AvVmy+agtIHS3ZNzVb1ZH2/LBvBMwUY/ckgbguMXMiD+cdil2IcpwkpfGuCb+8o+pMl9JCng0RZaJuuc7FQ==}
     peerDependencies:
       vue: ^3.5.0
 
@@ -10915,7 +10915,7 @@ snapshots:
       '@floating-ui/utils': 0.2.13
       vue: 3.5.48(typescript@5.9.3)
 
-  '@graficos/g-button@0.2.1(vue@3.5.48(typescript@5.9.3))':
+  '@graficos/g-button@0.2.2(vue@3.5.48(typescript@5.9.3))':
     dependencies:
       '@graficos/g-theme': 0.2.0
       vue: 3.5.48(typescript@5.9.3)
