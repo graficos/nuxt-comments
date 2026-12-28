@@ -1,16 +1,40 @@
-/* Palette from graficos.net (oklab conversions of the brand hex values). */
-:root {
-  --palette-corbeau: oklab(0.1912 0.0046 -0.0175); /* #13131c */
-  --palette-blue-graphite: oklab(0.3454 0.0059 -0.0108); /* #3A383F */
-  --palette-dark-ages: oklab(0.6815 0.0022 -0.0161); /* #9698A3 */
-  --palette-often-orange: oklab(0.715 0.1481 0.1039); /* #FF714E */
-  --palette-lush-aqua: oklab(0.368 -0.0426 -0.0715); /* #004466 */
-  --palette-perfect-white: oklab(0.9507 0.0021 0.0006); /* #F0EEEE */
-  --palette-white: oklab(1 0 0); /* #FFFFFF */
+@import '@graficos/g-theme/tokens.css';
+@import '@graficos/g-theme-switcher/style.css';
+@import '@graficos/g-button/style.css';
+@import '@graficos/g-dashed-box/style.css';
+@import '@graficos/g-docs-layout/style.css';
+@import '@graficos/g-footer/style.css';
+@import '@graficos/g-hero/style.css';
+@import '@graficos/g-logo/style.css';
+@import '@graficos/g-pattern-edges/style.css';
 
+/* Palette aliases: the oklab brand values live in @graficos/g-theme/tokens.css. */
+:root {
+  --palette-corbeau: var(--g-color-corbeau);
+  --palette-blue-graphite: var(--g-color-blue-graphite);
+  --palette-dark-ages: var(--g-color-dark-ages);
+  --palette-often-orange: var(--g-color-often-orange);
+  --palette-lush-aqua: var(--g-color-lush-aqua);
+  --palette-perfect-white: var(--g-color-perfect-white);
+  --palette-white: var(--g-color-white);
+
+  /* Declared so @nuxt/fonts picks up the families; it replaces these values with metric-adjusted fallbacks. */
   --font-ibm-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-ibm-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-montserrat: 'Montserrat', sans-serif;
+
+  /* @graficos/g-* fonts follow the @nuxt/fonts variables (metric-adjusted fallbacks). */
+  --g-font-sans: var(--font-ibm-sans);
+  --g-font-mono: var(--font-ibm-mono);
+  --g-font-display: var(--font-montserrat);
+
+  /* Landing dashed boxes use a lighter tint than graficos.net's section titles. */
+  --g-dashed-box-bg: color-mix(in oklab, var(--g-accent) 10%, transparent);
+  --g-dashed-box-bg-dark: oklab(0.2145 0.1481 0.1039 / 0.35);
+
+  /* The docs pattern strip is anchored to its element instead of the viewport. */
+  --g-pattern-edges-attachment: scroll;
+
   --ui-header-height: 3.5rem;
 }
 
@@ -59,6 +83,16 @@
   --ui-secondary: #3a383f;
   --ui-ring: #004466;
   --ui-overlay: rgba(19, 19, 28, 0.4);
+
+  /* @graficos/g-* semantic tokens follow the Nuxt UI palette. */
+  --g-bg: var(--ui-bg);
+  --g-bg-elevated: var(--ui-bg-elevated);
+  --g-bg-inset: var(--ui-bg-accented);
+  --g-text: var(--ui-text);
+  --g-text-muted: var(--ui-text-muted);
+  --g-border: var(--ui-border);
+  --g-border-strong: var(--ui-border-accented);
+  --g-focus-ring: var(--ui-ring);
 }
 
 .dark {
@@ -82,26 +116,6 @@
   --ui-secondary: #f0eeee;
   --ui-ring: #fc8a6e;
   --ui-overlay: rgba(0, 0, 0, 0.5);
-}
-
-.pattern-edges {
-  background-image: repeating-linear-gradient(
-    315deg,
-    var(--palette-often-orange) 0,
-    var(--palette-often-orange) 1px,
-    transparent 0,
-    transparent 50%
-  );
-  background-size: 10px 10px;
-}
-
-.dashed-box {
-  border: 1px dashed var(--palette-often-orange);
-  background-color: oklab(from var(--palette-often-orange) l a b / 0.1);
-}
-
-.dark .dashed-box {
-  background-color: oklab(0.2145 0.1481 0.1039 / 0.35);
 }
 
 html {
@@ -273,27 +287,9 @@ header[data-slot='root'] a:hover {
   background-color: var(--ui-bg);
 }
 
-.theme-toggle-header,
 .theme-toggle-sidebar {
   display: inline-flex;
   align-items: center;
-}
-
-.theme-toggle-header {
-  padding: 4px;
-  border: 1px solid var(--ui-border);
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.theme-toggle-header .theme-toggle-icon {
-  width: 26px;
-  height: 26px;
-  padding: 6px;
-  border-radius: 9999px;
-}
-
-.theme-toggle-sidebar {
   --ui-bg-accented: color-mix(in oklab, var(--palette-blue-graphite) 8%, transparent);
   padding: 0 4px;
   border-left: 1px solid var(--ui-border);
@@ -390,104 +386,15 @@ header[data-slot='root'] a:hover {
   }
 }
 
-/* Docs layout: sidebar, content, and TOC match the Fumadocs responsive rhythm. */
+/* Docs layout: GDocsLayout provides the shell; keep the Docus nav/TOC rhythm. */
 @media (min-width: 768px) {
-  .docs-layout {
+  .g-docs-layout {
     --ui-header-height: 0px;
-  }
-
-  .docs-layout .docs-container {
-    max-width: 1440px;
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .docs-layout .docs-outer {
-    display: grid;
-    grid-template-columns: 268px minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .docs-layout .docs-outer > [data-slot='left'],
-  .docs-layout .docs-outer > [data-slot='center'] {
-    grid-column: auto;
-    min-width: 0;
-  }
-
-  .docs-layout .docs-aside {
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: 0;
-    width: 268px;
-    min-width: 268px;
-    height: 100vh;
-    max-height: 100vh;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    background-color: var(--ui-bg-elevated);
-    border-inline-end: 1px solid var(--ui-border);
-  }
-
-  .docs-layout .docs-aside > div {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1279px) {
-  .docs-layout .docs-inner {
-    display: block;
-    width: 100%;
-    max-width: 900px;
-    margin-inline: auto;
-  }
-
-  .docs-layout .docs-inner > [data-slot='right'] {
-    display: none;
-  }
-
-  .docs-layout .docs-inner > [data-slot='center'] {
-    min-width: 0;
-    padding: 0 1.5rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .docs-layout .docs-inner {
-    grid-template-columns: minmax(0, 1fr) 268px;
-    gap: 0;
-    width: 100%;
-    max-width: 1172px;
-    margin-inline: auto;
-  }
-
-  .docs-layout .docs-inner > [data-slot='center'] {
-    grid-column: auto;
-    min-width: 0;
-    padding: 0 2rem;
-  }
-
-  .docs-layout .docs-inner > [data-slot='right'] {
-    grid-column: auto;
-    min-width: 0;
-  }
-
-  .docs-layout .docs-inner > [data-slot='right'] > div {
-    padding-top: 1rem;
   }
 }
 
 @media (max-width: 767px) {
-  .docs-layout .docs-inner > [data-slot='right'] {
-    margin: 0;
-  }
-
-  .docs-layout .docs-inner > [data-slot='right'] nav[data-slot='root'] {
+  .g-docs-layout__aside nav[data-slot='root'] {
     top: var(--ui-header-height);
     max-height: none;
     overflow: visible;
@@ -497,12 +404,12 @@ header[data-slot='root'] a:hover {
     z-index: 30;
   }
 
-  .docs-layout .docs-inner > [data-slot='right'] [data-slot='container'] {
+  .g-docs-layout__aside [data-slot='container'] {
     padding: 0;
     border-bottom: 0;
   }
 
-  .docs-layout .docs-inner > [data-slot='right'] button[data-slot='trigger'] {
+  .g-docs-layout__aside button[data-slot='trigger'] {
     width: 100%;
     height: 40px;
     margin: 0;
@@ -515,44 +422,10 @@ header[data-slot='root'] a:hover {
     text-align: left;
   }
 
-  .docs-layout .docs-inner > [data-slot='right'] button[data-slot='trigger'] [data-slot='title'] {
+  .g-docs-layout__aside button[data-slot='trigger'] [data-slot='title'] {
     flex: 1;
     text-align: left;
   }
-}
-
-.docs-sidebar-top {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px 16px 8px;
-}
-
-.docs-sidebar-brand-row {
-  display: flex;
-  align-items: center;
-}
-
-.docs-sidebar-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.docs-sidebar-nav {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 16px 16px 8px;
-}
-
-.docs-sidebar-nav nav > ul {
-  margin: 0;
-}
-
-.docs-sidebar-footer {
-  padding: 8px 16px 16px;
 }
 
 .docs-sidebar-footer-box {
@@ -595,58 +468,6 @@ header[data-slot='root'] a:hover {
   color: inherit;
 }
 
-.docs-sidebar-expand {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  html.docs-sidebar-collapsed .docs-sidebar-expand {
-    position: fixed;
-    top: 1.25rem;
-    left: 1.25rem;
-    z-index: 60;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--ui-border);
-    border-radius: 8px;
-    background-color: color-mix(in oklab, var(--ui-bg) 80%, transparent);
-    backdrop-filter: blur(4px);
-  }
-
-  html.docs-sidebar-collapsed .docs-layout .docs-aside {
-    display: none;
-  }
-
-  html.docs-sidebar-collapsed .docs-layout .docs-outer {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  html.docs-sidebar-collapsed .docs-layout .docs-outer > [data-slot='center'] {
-    grid-column: 1 / -1;
-  }
-}
-
-.docs-mobile-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  height: 3.5rem;
-  padding: 0 10px 0 16px;
-  border-bottom: 1px solid var(--ui-border);
-  background-color: color-mix(in oklab, var(--ui-bg) 80%, transparent);
-  backdrop-filter: blur(8px);
-}
-
-@media (min-width: 768px) {
-  .docs-mobile-header {
-    display: none;
-  }
-}
-
 .docs-mobile-icon-btn {
   display: inline-flex;
   align-items: center;
@@ -669,13 +490,21 @@ header[data-slot='root'] a:hover {
   height: 20px;
 }
 
-aside[data-slot='left'] a[data-slot='link'] {
+.g-docs-layout__nav nav > ul {
+  margin: 0;
+}
+
+.g-docs-layout__sidebar a[data-slot='link'] {
   padding: 0.5rem;
   border-radius: 0.25rem;
 }
 
-aside[data-slot='left'] a[data-slot='link'].font-medium {
+.g-docs-layout__sidebar a[data-slot='link'].font-medium {
   background-color: color-mix(in oklab, var(--ui-primary) 10%, transparent);
+}
+
+.g-docs-layout__sidebar a[data-slot='link']:not(.font-medium):hover {
+  background-color: transparent;
 }
 
 /* Article prose: keep the Fumadocs typography scale, mono code, italic blockquotes. */

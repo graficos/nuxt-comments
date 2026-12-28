@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { useColorMode } from '#imports'
 
-withDefaults(defineProps<{
-  variant?: 'header' | 'sidebar'
-}>(), {
-  variant: 'header',
-})
-
 const colorMode = useColorMode()
 
 function toggle() {
@@ -17,7 +11,7 @@ function toggle() {
 <template>
   <button
     type="button"
-    :class="variant === 'sidebar' ? 'theme-toggle-sidebar' : 'theme-toggle-header'"
+    class="theme-toggle-sidebar"
     aria-label="Toggle Theme"
     data-theme-toggle
     @click="toggle"

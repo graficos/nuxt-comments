@@ -1,32 +1,57 @@
 <script setup lang="ts">
-const route = useRoute()
+import { GDocsLayout } from '@graficos/g-docs-layout'
 
-// Remount instead of hydrating markup rendered for a previous route
-const asideKey = ref(route.path)
-const isAsideHydrated = ref(false)
-watch(() => route.path, (path) => {
-  if (!isAsideHydrated.value) {
-    asideKey.value = path
-  }
+const route = useRoute()
+const appConfig = useAppConfig()
+
+const { data: page } = await useAsyncData(`page-${route.path}`, () =>
+  queryCollection('docs').path(route.path).first()
+)
+
+const githubUrl = computed(() => {
+  const github = appConfig.github
+  return github && typeof github === 'object' ? github.url : undefined
 })
 </script>
 
 <template>
-  <UMain class="docs-layout flex-1 min-h-auto">
-    <UContainer class="docs-container">
-      <UPage class="docs-outer">
-        <template #left>
-          <UPageAside class="docs-aside">
-            <DocsAsideLeftTop />
-            <LazyDocsAsideLeftBody
-              :key="asideKey"
-              hydrate-on-media-query="(min-width: 64rem)"
-              @hydrated="isAsideHydrated = true"
-            />
-          </UPageAside>
-        </template>
-        <slot />
-      </UPage>
-    </UContainer>
-  </UMain>
+  <GDocsLayout>
+    <template #brand>
+      <BrandLogo variant="docs" />
+    </template>
+
+    <template #sidebar-top>
+      <HeaderSearchButton variant="sidebar" />
+    </template>
+
+    <template #sidebar>
+      <AppHeaderBody />
+    </template>
+
+    <template #sidebar-footer>
+      <div class="docs-sidebar-footer-box">
+        <a
+          v-if="githubUrl"
+          :href="githubUrl"
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label="GitHub"
+          class="docs-sidebar-icon-btn docs-sidebar-github"
+        >
+          <UIcon name="i-simple-icons-github" />
+        </a>
+        <ThemeToggle />
+      </div>
+    </template>
+
+    <template #mobile-actions>
+      <HeaderSearchButton variant="docs-mobile" />
+    </template>
+
+    <slot />
+
+    <template #aside>
+      <DocsAsideRight :page="page as never" />
+    </template>
+  </GDocsLayout>
 </template>

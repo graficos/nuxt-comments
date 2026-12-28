@@ -9,3 +9,13 @@ allowBuilds:
   unrs-resolver: true
   vue-demi: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@graficos/g-button@0.2.0 || 0.2.1'
+  - '@graficos/g-dashed-box@0.2.0 || 0.3.0'
+  - '@graficos/g-footer@0.2.1 || 0.2.2'
+  - '@graficos/g-hero@0.2.0 || 0.2.1'
+  - '@graficos/g-logo@0.2.0'
+  - '@graficos/g-pattern-edges@0.2.0 || 0.3.0'
+  - '@graficos/g-theme@0.2.0'
+  - '@graficos/g-docs-layout@0.2.0 || 0.3.0'
+  - '@graficos/g-theme-switcher@0.2.1 || 0.3.0'

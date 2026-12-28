@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({
   layout: 'docs',
+  header: false,
   footer: false,
 })
 
@@ -60,7 +61,7 @@ const editLink = computed(() => {
 </script>
 
 <template>
-  <UPage v-if="page" class="docs-inner">
+  <div v-if="page">
     <div class="pt-6 md:pt-[72px] xl:pt-14">
       <div class="border-b border-default pb-6">
         <h1 class="font-display text-4xl leading-10 font-black text-highlighted italic">
@@ -111,9 +112,5 @@ const editLink = computed(() => {
 
       <LazyUContentSurround :surround="surround" hydrate-on-visible />
     </UPageBody>
-
-    <template #right>
-      <DocsAsideRight :page="page" />
-    </template>
-  </UPage>
+  </div>
 </template>

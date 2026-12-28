@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { GLogo } from '@graficos/g-logo'
+
 withDefaults(defineProps<{
   variant?: 'header' | 'docs' | 'docs-mobile'
 }>(), {
@@ -14,9 +16,10 @@ withDefaults(defineProps<{
       ? 'font-semibold'
       : variant === 'docs-mobile'
         ? 'text-[0.9375rem] font-semibold'
-        : 'me-auto text-[0.9375rem] font-medium'"
+        : 'me-auto text-[0.9375rem] font-medium max-md:font-semibold'"
   >
-    <GraficosLogo
+    <GLogo
+      label="graficos.net"
       class="h-4 w-auto shrink-0"
       :class="variant === 'header' ? 'text-perfect-white dark:text-often-orange' : 'text-lush-aqua dark:text-often-orange'"
     />

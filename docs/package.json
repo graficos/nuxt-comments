@@ -10,6 +10,15 @@
     "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
+    "@graficos/g-button": "^0.2.1",
+    "@graficos/g-dashed-box": "^0.3.0",
+    "@graficos/g-docs-layout": "^0.3.0",
+    "@graficos/g-footer": "^0.2.2",
+    "@graficos/g-hero": "^0.2.1",
+    "@graficos/g-logo": "^0.2.0",
+    "@graficos/g-pattern-edges": "^0.3.0",
+    "@graficos/g-theme": "^0.2.0",
+    "@graficos/g-theme-switcher": "^0.3.0",
     "@nuxt/fonts": "^1.2.2",
     "better-sqlite3": "^13.2.0",
     "docus": "^5.15.1",
